@@ -16,6 +16,7 @@ import ShtukaHeight.Shadows.PolynomialAbc
 import ShtukaHeight.Reductions.AbcFromH
 import ShtukaHeight.Reductions.ProductFormula
 import ShtukaHeight.Reductions.ProductFormulaObject
+import ShtukaHeight.Reductions.HeightPipeline
 import ShtukaHeight.Shadows.AbcSquarefree
 
 -- Core/ConditionalBound
@@ -72,6 +73,10 @@ import ShtukaHeight.Shadows.AbcSquarefree
 #print axioms ShtukaHeight.Reductions.AdelicData.pos_eq_neg
 #print axioms ShtukaHeight.Reductions.logc_le_of_adelic
 #print axioms ShtukaHeight.Reductions.exAdelic_nonvacuous
+-- Reductions/HeightPipeline (gap-free (H) -> AdelicData -> abc)
+#print axioms ShtukaHeight.Reductions.abc_of_productFormulaRoute
+#print axioms ShtukaHeight.Reductions.productFormulaRoute_of_heightHypothesis
+#print axioms ShtukaHeight.Reductions.abc_of_heightHypothesis_viaPF
 -- Shadows/AbcSquarefree (unconditional abc on squarefree family)
 #print axioms ShtukaHeight.Shadows.rad_dvd_rad_of_dvd
 #print axioms ShtukaHeight.Shadows.rad_c_dvd_rad_abc
