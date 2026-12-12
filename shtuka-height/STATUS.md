@@ -10,7 +10,7 @@ no skips. The full conjecture is OPEN and is *not* claimed here. What is proved
 is either (a) unconditional sub-family results, or (b) conditional reductions
 with every hypothesis explicit. Nothing conditional is dressed up as abc.
 
-Full library builds clean (`lake build` — 8730 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
+Full library builds clean (`lake build` — 8731 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
 
 ## Proved theorems (gap-free, standard three axioms, non-vacuous)
 
@@ -34,6 +34,9 @@ Full library builds clean (`lake build` — 8730 jobs). Audit: `ShtukaHeight/Aud
 | `abc_defect` | `Shadows/AbcSquarefree` | **all triples**: `c ≤ (c / rad c)·rad(abc)` — defect = powerful part of `c` |
 | `abc_squarefree` (+`_sat`) | `Shadows/AbcSquarefree` | **c squarefree ⟹ c ≤ rad(abc)** (sharp, K=1) |
 | `abc_boundedPowerful` (+`_sat`) | `Shadows/AbcSquarefree` | **node ①**: `c / rad c ≤ K ⟹ c ≤ K·rad(abc)` — K-uniform, extends squarefree (K=1) |
+| `abc_twoSided` | `Shadows/TwoSided` | **node ⑤**: `c ≤ 2·P(a)·P(b)·rad(abc)` (from `c ≤ 2ab`) — the powerful parts of `a` and `b` also pay for `c` |
+| `abc_twoSquarefree` (+`_sat`) | `Shadows/TwoSided` | **a, b both squarefree ⟹ `c ≤ 2·rad(abc)`** (new unconditional family; `c` may be non-squarefree, e.g. `1+3=4`) |
+| `abc_boundedTwoSided`, `abc_minPowerful` | `Shadows/TwoSided` | `P(a)P(b) ≤ K ⟹ c ≤ 2K·rad(abc)`; combined `c ≤ min(P(c), 2P(a)P(b))·rad(abc)` |
 
 ### Exact reformulations of abc (ideas 1 + 10) — isolate the open content, do not reduce it
 | Theorem | Module | What it says |
@@ -105,6 +108,7 @@ Full library builds clean (`lake build` — 8730 jobs). Audit: `ShtukaHeight/Aud
 | `HeightHypothesis` (the shtuka hypothesis H) | `Conjecture/Statements` | OPEN — abc-strength |
 | `PowerfulSplitBound`, `LocalExcessBound` | `Shadows/PowerfulSplit` | OPEN — each proved *equivalent* to abc |
 | `FiniteExceptions` | `Shadows/AbcCounting` | OPEN — proved *equivalent* to abc |
+| `TwoSidedBound` | `Shadows/TwoSided` | OPEN — a *sufficient* strengthening of abc (`abc_of_twoSidedBound`); not proved equivalent |
 | `FreySzpiro`, `WeakAbc θ` | `Shadows/FreySzpiro` | OPEN — `FreySzpiro` uses `rad(abc)` in place of the conductor (they agree up to a power of 2; that fact is NOT formalized) |
 | `ProductFormulaRoute` | `Reductions/HeightPipeline` | OPEN — *weaker* than (H) (only the triples are constrained), yet still ⟹ abc |
 | ERH, Mordell, BSD, Bombieri–Lang, Hall, Pillai | — | would-be shadows of (H); conditional, deliberately not stubbed |
