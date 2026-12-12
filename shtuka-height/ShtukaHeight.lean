@@ -17,5 +17,6 @@ import ShtukaHeight.Shadows.PolynomialAbc
 
 import ShtukaHeight.Reductions.AbcFromH
 import ShtukaHeight.Reductions.ProductFormula
+import ShtukaHeight.Reductions.ProductFormulaObject
 
 import ShtukaHeight.Shadows.AbcSquarefree

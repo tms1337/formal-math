@@ -15,6 +15,7 @@ import ShtukaHeight.Conjecture.Radical
 import ShtukaHeight.Shadows.PolynomialAbc
 import ShtukaHeight.Reductions.AbcFromH
 import ShtukaHeight.Reductions.ProductFormula
+import ShtukaHeight.Reductions.ProductFormulaObject
 import ShtukaHeight.Shadows.AbcSquarefree
 
 -- Core/ConditionalBound
@@ -67,6 +68,10 @@ import ShtukaHeight.Shadows.AbcSquarefree
 #print axioms ShtukaHeight.Reductions.heightHypothesis_trivial_false
 -- Reductions/ProductFormula (Vojta-shaped product-formula skeleton)
 #print axioms ShtukaHeight.Reductions.logc_le_of_productFormula
+-- Reductions/ProductFormulaObject (single-global-section: bridge is derived)
+#print axioms ShtukaHeight.Reductions.AdelicData.pos_eq_neg
+#print axioms ShtukaHeight.Reductions.logc_le_of_adelic
+#print axioms ShtukaHeight.Reductions.exAdelic_nonvacuous
 -- Shadows/AbcSquarefree (unconditional abc on squarefree family)
 #print axioms ShtukaHeight.Shadows.rad_dvd_rad_of_dvd
 #print axioms ShtukaHeight.Shadows.rad_c_dvd_rad_abc
