@@ -2,6 +2,7 @@
 Copyright (c) 2026. Released under Apache 2.0.
 -/
 import ShtukaHeight.Reductions.AbcFromH
+import ShtukaHeight.Reductions.HeightPipeline
 import ShtukaHeight.Conjecture.Radical
 
 /-!
@@ -175,5 +176,14 @@ theorem weilEncoding_witness :
   · rw [weilEncoding.height_eq 1 8 9 one_pos (by norm_num) rfl (Nat.coprime_one_left 8)]
     norm_num
   · exact weilEncoding.floor_eq 1 8 9 one_pos (by norm_num) rfl (Nat.coprime_one_left 8)
+
+/-- `ProductFormulaRoute` is exactly as strong as abc: it implies abc
+(`abc_of_productFormulaRoute`), and abc gives `(H)` on the Weil encoding, which
+gives the route (`productFormulaRoute_of_heightHypothesis`). So the route is an
+exact reformulation, not a weaker or stronger target. -/
+theorem productFormulaRoute_iff_abc : ProductFormulaRoute ↔ AbcConjecture :=
+  ⟨abc_of_productFormulaRoute, fun habc =>
+    productFormulaRoute_of_heightHypothesis weilEncoding
+      (weil_heightHypothesis_iff_abc.mpr habc)⟩
 
 end ShtukaHeight.Reductions

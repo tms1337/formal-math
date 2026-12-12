@@ -47,7 +47,8 @@ theorem freyCurve_Δ (a b : ℤ) : (freyCurve a b).Δ = 16 * a ^ 2 * b ^ 2 * (a 
 theorem freyCurve_Δ_witness : (freyCurve 1 8).Δ = 82944 := by
   rw [freyCurve_Δ]; norm_num
 
-/-- **abc with exponent `θ`** (`θ = 1` is abc itself).  `def : Prop`, OPEN for `θ < 2`. -/
+/-- **abc with exponent `θ`** (`θ = 1` is abc itself).  `def : Prop`, OPEN: no exponent `θ` is proved in this library
+(the best known unconditional bounds are exponential, Stewart–Yu). -/
 def WeakAbc (θ : ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ a b c : ℕ,
     0 < a → 0 < b → a + b = c → Nat.Coprime a b →

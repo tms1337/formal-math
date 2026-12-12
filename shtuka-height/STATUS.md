@@ -10,7 +10,7 @@ no skips. The full conjecture is OPEN and is *not* claimed here. What is proved
 is either (a) unconditional sub-family results, or (b) conditional reductions
 with every hypothesis explicit. Nothing conditional is dressed up as abc.
 
-Full library builds clean (`lake build` — 8733 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
+Full library builds clean (`lake build` — 8735 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
 
 ## Proved theorems (gap-free, standard three axioms, non-vacuous)
 
@@ -37,6 +37,9 @@ Full library builds clean (`lake build` — 8733 jobs). Audit: `ShtukaHeight/Aud
 | `abc_twoSided` | `Shadows/TwoSided` | **node ⑤**: `c ≤ 2·P(a)·P(b)·rad(abc)` (from `c ≤ 2ab`) — the powerful parts of `a` and `b` also pay for `c` |
 | `abc_twoSquarefree` (+`_sat`) | `Shadows/TwoSided` | **a, b both squarefree ⟹ `c ≤ 2·rad(abc)`** (new unconditional family; `c` may be non-squarefree, e.g. `1+3=4`) |
 | `abc_boundedTwoSided`, `abc_minPowerful` | `Shadows/TwoSided` | `P(a)P(b) ≤ K ⟹ c ≤ 2K·rad(abc)`; combined `c ≤ min(P(c), 2P(a)P(b))·rad(abc)` |
+| `abc_ladder`, `abc_cubeExcess` | `Shadows/CubeFree` | **cube-free ladder, every rung k**: `c(c−1) ≤ rad(abc)^k · E_k(abc)`, `E_k` = prime excess above exponent `k`; k=2 is the cube-full excess. No coprimality needed |
+| `abc_cubeFree` (+`_sat_1_3_4`, `_sat_4_5_9`) | `Shadows/CubeFree` | **abc cube-free ⟹ `c ≤ rad(abc)`** — covers `4+5=9` (abc=180), which neither squarefree result reaches; sharp on `1+8=9` (`72 = 6²·2`) |
+| `abc_powFree_rung` | `Shadows/CubeFree` | abc `(k+1)`-free ⟹ `(c−1)² ≤ rad(abc)^k` |
 
 ### Exact reformulations of abc (ideas 1 + 10) — isolate the open content, do not reduce it
 | Theorem | Module | What it says |
@@ -103,6 +106,15 @@ Full library builds clean (`lake build` — 8733 jobs). Audit: `ShtukaHeight/Aud
 | `productFormulaRoute_of_heightHypothesis` | `Reductions/HeightPipeline` | encoding + (H) ⟹ `ProductFormulaRoute` |
 | `abc_of_heightHypothesis_viaPF` | `Reductions/HeightPipeline` | **capstone**: (H) ⟹ abc, routed through `AdelicData` |
 
+### Integer Wronskian (option 4) — where Mason–Stothers breaks over ℤ
+| Theorem | Module | What it says |
+|---|---|---|
+| `arithDeriv_mul`, `arithDeriv_prime_pow` | `Shadows/IntegerWronskian` | arithmetic derivative `D` (defined here; Mathlib has none): full Leibniz rule, `D(p^k) = k·p^(k−1)` |
+| `powerful_mul_dvd_intWronskian` | `Shadows/IntegerWronskian` | **`P(a)·P(b) ∣ W(a,b) = a·D b − D a·b`** — the "repeated factors divide W" half ports exactly, no hypotheses |
+| `intWronskian_eq_iff`, `arithDeriv_not_additive` | `Shadows/IntegerWronskian` | **breakdown point**: `W(a,c) = W(a,b)` ⟺ `D c = D a + D b`, and `D` is not additive (`1+8=9`: `0+12 ≠ 6`) |
+| `additive_triple_abc_log` (+`_sat`) | `Shadows/IntegerWronskian` | on *additive* triples with `W ≠ 0`: `2c ≤ log₂(c)·rad(abc)`; witness `11+14=25`. Additivity is a coincidence, so this does not advance abc |
+| `intWronskian_four_27` | `Shadows/IntegerWronskian` | `W(4,27) = 0`: the `W ≠ 0` hypothesis is genuine |
+
 ### Conditional shadows of abc — consequences that ASSUME abc
 | Theorem | Module | What it says |
 |---|---|---|
@@ -120,7 +132,7 @@ Full library builds clean (`lake build` — 8733 jobs). Audit: `ShtukaHeight/Aud
 | `FiniteExceptions` | `Shadows/AbcCounting` | OPEN — proved *equivalent* to abc |
 | `TwoSidedBound` | `Shadows/TwoSided` | OPEN — a *sufficient* strengthening of abc (`abc_of_twoSidedBound`); not proved equivalent |
 | `FreySzpiro`, `WeakAbc θ` | `Shadows/FreySzpiro` | OPEN — `FreySzpiro` uses `rad(abc)` in place of the conductor (they agree up to a power of 2; that fact is NOT formalized) |
-| `ProductFormulaRoute` | `Reductions/HeightPipeline` | OPEN — *weaker* than (H) (only the triples are constrained), yet still ⟹ abc |
+| `ProductFormulaRoute` | `Reductions/HeightPipeline` | OPEN — proved *equivalent* to abc (`productFormulaRoute_iff_abc`, via the Weil encoding) |
 | ERH, Mordell, BSD, Bombieri–Lang, Hall, Pillai | — | would-be shadows of (H); conditional, deliberately not stubbed |
 
 ## Honest caveats

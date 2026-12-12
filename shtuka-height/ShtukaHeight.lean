@@ -32,3 +32,5 @@ import ShtukaHeight.Shadows.FreySzpiro
 import ShtukaHeight.Shadows.TwoSided
 import ShtukaHeight.Shadows.AbcAlmostAll
 import ShtukaHeight.Shadows.AbcAlmostAllMono
+import ShtukaHeight.Shadows.CubeFree
+import ShtukaHeight.Shadows.IntegerWronskian

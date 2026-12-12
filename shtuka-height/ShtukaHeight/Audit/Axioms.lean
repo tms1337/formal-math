@@ -29,6 +29,8 @@ import ShtukaHeight.Shadows.FreySzpiro
 import ShtukaHeight.Shadows.TwoSided
 import ShtukaHeight.Shadows.AbcAlmostAll
 import ShtukaHeight.Shadows.AbcAlmostAllMono
+import ShtukaHeight.Shadows.CubeFree
+import ShtukaHeight.Shadows.IntegerWronskian
 
 -- Core/ConditionalBound
 #print axioms ShtukaHeight.height_guided_bound
@@ -166,3 +168,50 @@ import ShtukaHeight.Shadows.AbcAlmostAllMono
 -- Shadows/AbcAlmostAllMono (per-triple threshold version of almost-all)
 #print axioms ShtukaHeight.Shadows.exceptionPairsFn_subset
 #print axioms ShtukaHeight.Shadows.card_exceptionsFn_le
+-- Reductions/WeilEncoding (route equivalence)
+#print axioms ShtukaHeight.Reductions.productFormulaRoute_iff_abc
+-- Shadows/CubeFree (cube-free ladder, unconditional)
+#print axioms ShtukaHeight.Shadows.cubeExcess_eq_powerExcess_two
+#print axioms ShtukaHeight.Shadows.self_le_rad_pow_mul_powerExcess
+#print axioms ShtukaHeight.Shadows.self_le_rad_sq_mul_cubeExcess
+#print axioms ShtukaHeight.Shadows.powFree_succ_iff_powerExcess_eq_one
+#print axioms ShtukaHeight.Shadows.cubeFree_iff_cubeExcess_eq_one
+#print axioms ShtukaHeight.Shadows.mul_pred_le_abc
+#print axioms ShtukaHeight.Shadows.abc_ladder
+#print axioms ShtukaHeight.Shadows.abc_cubeExcess
+#print axioms ShtukaHeight.Shadows.abc_powFree_rung
+#print axioms ShtukaHeight.Shadows.abc_cubeFree
+#print axioms ShtukaHeight.Shadows.cubeFree_twelve
+#print axioms ShtukaHeight.Shadows.cubeFree_oneEighty
+#print axioms ShtukaHeight.Shadows.abc_cubeFree_sat_1_3_4
+#print axioms ShtukaHeight.Shadows.abc_cubeFree_sat_4_5_9
+#print axioms ShtukaHeight.Shadows.cubeExcess_seventyTwo
+#print axioms ShtukaHeight.Shadows.abc_cubeExcess_sharp_1_8_9
+-- Shadows/IntegerWronskian (arithmetic-derivative Wronskian)
+#print axioms ShtukaHeight.Shadows.arithDeriv_zero
+#print axioms ShtukaHeight.Shadows.arithDeriv_one
+#print axioms ShtukaHeight.Shadows.arithDeriv_prime_pow
+#print axioms ShtukaHeight.Shadows.arithDeriv_prime
+#print axioms ShtukaHeight.Shadows.arithDeriv_mul
+#print axioms ShtukaHeight.Shadows.powerful_dvd_arithDeriv
+#print axioms ShtukaHeight.Shadows.powerful_mul_dvd_intWronskian
+#print axioms ShtukaHeight.Shadows.intWronskian_sub
+#print axioms ShtukaHeight.Shadows.intWronskian_eq_iff
+#print axioms ShtukaHeight.Shadows.arithDeriv_four
+#print axioms ShtukaHeight.Shadows.arithDeriv_eight
+#print axioms ShtukaHeight.Shadows.arithDeriv_nine
+#print axioms ShtukaHeight.Shadows.arithDeriv_not_additive
+#print axioms ShtukaHeight.Shadows.arithDeriv_nonadditive_instance
+#print axioms ShtukaHeight.Shadows.powerful3_not_dvd_intWronskian_one_three
+#print axioms ShtukaHeight.Shadows.powerful3_dvd_intWronskian_of_additive
+#print axioms ShtukaHeight.Shadows.intWronskian_natAbs_le
+#print axioms ShtukaHeight.Shadows.two_mul_arithDeriv_le
+#print axioms ShtukaHeight.Shadows.two_pow_cardFactors_le
+#print axioms ShtukaHeight.Shadows.cardFactors_le_log
+#print axioms ShtukaHeight.Shadows.additive_triple_le_wronskian
+#print axioms ShtukaHeight.Shadows.additive_triple_abc_Omega
+#print axioms ShtukaHeight.Shadows.additive_triple_abc_log
+#print axioms ShtukaHeight.Shadows.dvd_arithDeriv_of_intWronskian_eq_zero
+#print axioms ShtukaHeight.Shadows.intWronskian_four_27
+#print axioms ShtukaHeight.Shadows.additive_triple_sat
+#print axioms ShtukaHeight.Shadows.additive_triple_sat_conclusions
