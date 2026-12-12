@@ -16,7 +16,7 @@ This is an analogy. No actual graph or operator whose spectrum is the set of zer
 | support | `support n`, `rad n` | the same walk with each prime counted once | `log rad(n)` |
 | closing up | `walkLen_eq_log` | every walk ends where the number says it does | product formula |
 | local tree | the `(p+1)`-regular tree at each prime `p` (math only) | the roads out of a point at the prime `p` | Bruhat-Tits tree of `PGL₂(ℚ_p)` |
-| proximity | `prox α x = -Real.log |α - x|` | how long the roads to `α` and to `x` run together | Weil-function / local height term |
+| proximity | `prox α x = -Real.log |α - x|` | how close `x` is to `α`; at a prime, how long the roads to `α` and to `x` run together in its tree | Weil-function / local height term |
 | closed cycle | primitive closed cycle (math only) | a loop that is not a repeat of a shorter loop | prime (as in Ihara zeta) |
 | zeta | `1 / det(1 - A_s)`, weight `e^(-s·length)` (math only) | a count of closed cycles with a length penalty | Riemann zeta / Ihara zeta |
 | zeros | `StripRH`, `TrivialCoverRamanujan` | the spectrum of the graph | non-trivial zeros of zeta |
@@ -32,7 +32,7 @@ The thesis of the dictionary: the multiplicative graph, seen through addition, l
 
 ## The Lean nodes
 
-All Lean code is in `ArithGraph/`, inside `namespace ArithGraph`. Five nodes are proved and checked. Three are not finished: `AbcGraph`, `Dictionary` and `NineFacts`. For those three only the frozen tests in `Tests/` exist, and the source files do not exist yet, so the statements below are planned and not proved.
+All Lean code is in `ArithGraph/`, inside `namespace ArithGraph`. Seven nodes are proved and pass all three checks (compile, axioms, tests). `NineFacts` is an open leaf: a statement left as `sorry` on purpose. `Audit/STATUS.md` has one row per declaration.
 
 ### Walk (proved)
 
@@ -133,9 +133,9 @@ theorem stripRH_of_trivialCover : TrivialCoverRamanujan → StripRH
 
 Why it is in the tree: it is the spectral side, with "Ramanujan" meaning "zeros on the line". Status: the implications are proved. `StripRH` itself is not proved: it is the Riemann hypothesis, open for `ζ`.
 
-### AbcGraph (planned, in progress)
+### AbcGraph (proved)
 
-File: `ArithGraph/L4_Routes/AbcGraph.lean`, not yet written. The statements below are from `Tests/AbcGraphTest.lean`.
+File: `ArithGraph/L4_Routes/AbcGraph.lean`. Statements as pinned by `Tests/AbcGraphTest.lean`.
 
 ```lean
 AbcGraph = ∀ ε > (0 : ℝ), ∃ C : ℝ, ∀ a b c : ℕ, 0 < a → 0 < b → a.Coprime b → a + b = c →
@@ -157,11 +157,11 @@ abc_epsilon_zero_false : ¬ ∀ a b c : ℕ, 0 < a → 0 < b → a.Coprime b →
 
 The graph form of abc says the walk of `c = a + b` is at most `(1 + ε)` times the support of the walk of `abc`, plus a constant. The first theorem says this is the same as the classical abc statement. The second says a version with an explicit tower-of-exponentials constant implies it. The third shows the constant `C` cannot be dropped, since `1 + 8 = 9` is a counterexample at `ε = 0`.
 
-Why it is in the tree: it is the first non-trivial use of the `Walk` node, and it covers the abc part of result 1. Status: planned. These are equivalences and implications, not a proof of abc itself. The tower-form hypothesis `AbcTowerForm` is a stated assumption and nothing here proves it.
+Why it is in the tree: it is the first non-trivial use of the `Walk` node, and it covers the abc part of result 1. Status: the three theorems are proved. They are an equivalence and implications, not a proof of abc itself. The tower-form hypothesis `AbcTowerForm` is a stated assumption and nothing here proves it.
 
-### Dictionary (planned, in progress)
+### Dictionary (proved)
 
-File: `ArithGraph/L6_Top/Dictionary.lean`, not yet written. From `Tests/DictionaryTest.lean`, `dictionary` is the conjunction of every proved bridge:
+File: `ArithGraph/L6_Top/Dictionary.lean`. `dictionary` is the conjunction of every proved bridge:
 
 ```lean
 (∀ {n : ℕ}, n ≠ 0 → walkLen n = Real.log n) ∧
@@ -174,25 +174,25 @@ File: `ArithGraph/L6_Top/Dictionary.lean`, not yet written. From `Tests/Dictiona
 (∀ n : ℕ, (fibM ^ n) 0 1 = (Nat.fib n : ℤ))
 ```
 
-It collects the bridges into one statement so that the whole dictionary can be checked with one axiom audit. Status: planned.
+It collects the bridges into one statement so that the whole dictionary can be checked with one axiom audit. Status: proved. It leaves out `trace_adjMatrix_pow`, which is proved in its own node.
 
-### NineFacts (planned, open leaf)
+### NineFacts (open leaf)
 
-File: `ArithGraph/L6_Top/NineFacts.lean`, not yet written. From `Tests/NineFactsTest.lean`:
+File: `ArithGraph/L6_Top/NineFacts.lean`:
 
 ```lean
 NineFactsEncoded = (StripRH ∧ AbcGraph ∧ RothGraph)
 nineFacts_encoded : NineFactsEncoded
 ```
 
-This packages the three results that have a graph statement as a single `Prop`. The plan marks it `"open": true`, meaning it is a statement-only leaf. Status: open. It is not provable from known mathematics, so this node should hold the statement and not a proof.
+This packages the three results that have a graph statement as a single `Prop`. The plan marks it `"open": true`, meaning it is a statement-only leaf. Status: OPEN. `nineFacts_encoded` is `sorry` on purpose: proving it would prove RH in the strip, abc and Roth's bound. The audit lists it as OPEN and never counts it as proved.
 
 ## The nine results
 
 | # | result | its form in the graph world | encoded in Lean? | status of the result itself |
 |---|---|---|---|---|
 | 0 | RH/GRH for Dirichlet L-functions (released Nov 2026) | every cover (here Dirichlet characters) has its spectrum on `Re s = 1/2` | `StripRH`, `TrivialCoverRamanujan` in node Spectral, for `ζ` only | machine-checked in Lean, as reported (not rechecked here) |
-| 1 | abc over number fields, with Szpiro | `walkLen c ≤ (1 + ε) · support(abc) + C` | `AbcGraph` in node AbcGraph, for `ℚ` only, planned | claimed, statement only |
+| 1 | abc over number fields, with Szpiro | `walkLen c ≤ (1 + ε) · support(abc) + C` | `AbcGraph` in node AbcGraph, for `ℚ` only; bridge to classical abc proved | claimed, statement only |
 | 2 | effective Roth and subspace theorem | proximity of a rational node to an algebraic end is at most `(2 + ε) · length` | `RothGraph` in node Proximity, ineffective and for `ℝ` only | claimed, statement only |
 | 3 | effective Mordell and Shafarevich | finiteness of rational points and of covers with bounded ramification, with explicit bounds | not yet | claimed, statement only |
 | 4 | Vojta and Bombieri-Lang | proximity + curvature-length ≤ ε · length + cover cost + C | not yet | claimed, statement only |
@@ -211,8 +211,10 @@ Proved in Lean (axioms: `propext`, `Classical.choice`, `Quot.sound`, per `tdp/st
 - `(fibM ^ n) 0 1 = Nat.fib n` (FibWalk).
 - `prox α x < r * log y` is equivalent to `y^(-r) < |α - x|`, and proximity is nonnegative within distance 1 (Proximity).
 - `RiemannHypothesis → StripRH` and `TrivialCoverRamanujan → StripRH` (Spectral).
+- Graph abc is equivalent to classical abc, the tower form implies it, and it fails at `ε = 0, C = 0` because of `1 + 8 = 9` (AbcGraph).
+- All of these bridges as one theorem, `dictionary` (Dictionary).
 
-Planned, not proved: graph abc is equivalent to classical abc, the tower form implies it, abc fails at `ε = 0` with `C = 0`; the single `dictionary` statement; `NineFactsEncoded`.
+Open on purpose: `nineFacts_encoded : StripRH ∧ AbcGraph ∧ RothGraph` (NineFacts).
 
 Not proved anywhere in this project:
 - None of the nine results. `StripRH`, `AbcGraph`, `RothGraph` are definitions or hypotheses.
