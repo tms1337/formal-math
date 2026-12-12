@@ -160,5 +160,29 @@
     "c3": "green",
     "red": true,
     "red_reason": "Tests/NineFactsTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
+  },
+  "Height": {
+    "red": true,
+    "red_reason": "Tests/HeightTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L1_Abstractions/Height.olean' of module ArithGraph.L1_Abstractions.Height does not exist"
+  },
+  "ZilberPink": {
+    "red": true,
+    "red_reason": "Tests/ZilberPinkTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L3_Instances/ZilberPink.olean' of module ArithGraph.L3_Instances.ZilberPink does not exist"
+  },
+  "Shtuka": {
+    "red": true,
+    "red_reason": "Tests/ShtukaTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L1_Abstractions/Shtuka.olean' of module ArithGraph.L1_Abstractions.Shtuka does not exist"
+  },
+  "Skolem": {
+    "red": true,
+    "red_reason": "Tests/SkolemTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L3_Instances/Skolem.olean' of module ArithGraph.L3_Instances.Skolem does not exist"
+  },
+  "Mordell": {
+    "red": true,
+    "red_reason": "Tests/MordellTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L3_Instances/Mordell.olean' of module ArithGraph.L3_Instances.Mordell does not exist"
+  },
+  "Vojta": {
+    "red": true,
+    "red_reason": "Tests/VojtaTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L4_Routes/Vojta.olean' of module ArithGraph.L4_Routes.Vojta does not exist"
   }
 }

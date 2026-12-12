@@ -147,6 +147,117 @@
       ],
       "red_test": "OPEN: the encoded facts (strip RH, graph abc, graph Roth) as one Prop; statement only",
       "status": "pending"
+    },
+    {
+      "name": "Height",
+      "path": "ArithGraph/L1_Abstractions/Height.lean",
+      "layer": "L1",
+      "wave": 3,
+      "imports": [],
+      "owner": "lane-H",
+      "kind": "theorem",
+      "decls": [
+        "ArithGraph.ht_nonneg",
+        "ArithGraph.finite_ball",
+        "ArithGraph.ht_div_of_coprime"
+      ],
+      "red_test": "height of a rational node is log max(|num|,den) >= 0; a ball of finite radius holds finitely many nodes (Northcott over Q); ht(a/c) = log c for coprime a <= c",
+      "open": false,
+      "status": "pending"
+    },
+    {
+      "name": "ZilberPink",
+      "path": "ArithGraph/L3_Instances/ZilberPink.lean",
+      "layer": "L3",
+      "wave": 3,
+      "imports": [],
+      "owner": "lane-Z",
+      "kind": "theorem",
+      "decls": [
+        "ArithGraph.norm_eq_one_of_isTorsion",
+        "ArithGraph.specialOnLine_re",
+        "ArithGraph.specialOnLine_finite",
+        "ArithGraph.omega_mem_specialOnLine",
+        "ArithGraph.specialOnLine_finite_of_lang"
+      ],
+      "red_test": "unlikely intersection: torsion points of G_m^2 on the line x + y = 1 are finite (both have real part 1/2); the sixth roots of unity give one",
+      "open": false,
+      "status": "pending"
+    },
+    {
+      "name": "Shtuka",
+      "path": "ArithGraph/L1_Abstractions/Shtuka.lean",
+      "layer": "L1",
+      "wave": 3,
+      "imports": [
+        "Spectral"
+      ],
+      "owner": "lane-K",
+      "kind": "theorem",
+      "decls": [
+        "ArithGraph.stripRH_of_hilbertPolya",
+        "ArithGraph.graphZeta_coeff_one"
+      ],
+      "red_test": "a self-adjoint operator whose spectrum carries the zeros (the role of an absolute shtuka) gives StripRH; for a finite graph the u-coefficient of det(1 - uA) is -trace A",
+      "open": false,
+      "status": "pending"
+    },
+    {
+      "name": "Skolem",
+      "path": "ArithGraph/L3_Instances/Skolem.lean",
+      "layer": "L3",
+      "wave": 3,
+      "imports": [
+        "FibWalk"
+      ],
+      "owner": "lane-S2",
+      "kind": "theorem",
+      "decls": [
+        "ArithGraph.skolem_order_one",
+        "ArithGraph.fib_walks_zero_iff",
+        "ArithGraph.skolemGraph_fib"
+      ],
+      "red_test": "zeros of walk counts: order-1 recurrence vanishes iff u0 = 0 or c = 0; Fibonacci walk count vanishes only at k = 0 (finite set + no progressions)",
+      "open": false,
+      "status": "pending"
+    },
+    {
+      "name": "Mordell",
+      "path": "ArithGraph/L3_Instances/Mordell.lean",
+      "layer": "L3",
+      "wave": 4,
+      "imports": [
+        "Height"
+      ],
+      "owner": "lane-M",
+      "kind": "theorem",
+      "decls": [
+        "ArithGraph.finite_of_mordellGraphFor",
+        "ArithGraph.fermat_quartic_points",
+        "ArithGraph.mordell_fermat_quartic",
+        "ArithGraph.mordell_line_false"
+      ],
+      "red_test": "all rational nodes of x^4 + y^4 = 1 lie in the ball of radius 0 (via FLT 4), so finitely many; the genus-0 line x + y = 1 has no ball",
+      "open": false,
+      "status": "pending"
+    },
+    {
+      "name": "Vojta",
+      "path": "ArithGraph/L4_Routes/Vojta.lean",
+      "layer": "L4",
+      "wave": 4,
+      "imports": [
+        "Height",
+        "AbcGraph"
+      ],
+      "owner": "lane-V",
+      "kind": "theorem",
+      "decls": [
+        "ArithGraph.vojtaP1_iff_abcGraph"
+      ],
+      "red_test": "Vojta on P^1 minus {0,1,oo}: ht(a/c) <= (1+eps) support(abc) + C is exactly graph abc",
+      "open": false,
+      "status": "pending"
     }
   ]
 }
