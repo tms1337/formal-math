@@ -21,6 +21,8 @@ import ShtukaHeight.Shadows.AbcSquarefree
 import ShtukaHeight.Shadows.AbcConsequences
 import ShtukaHeight.Shadows.PowerfulSplit
 import ShtukaHeight.Shadows.AbcBoundary
+import ShtukaHeight.Shadows.QualityBank
+import ShtukaHeight.Shadows.AbcCounting
 
 -- Core/ConditionalBound
 #print axioms ShtukaHeight.height_guided_bound
@@ -109,3 +111,13 @@ import ShtukaHeight.Shadows.AbcBoundary
 #print axioms ShtukaHeight.Shadows.no_constant_abc
 #print axioms ShtukaHeight.Shadows.powerful_unbounded
 #print axioms ShtukaHeight.Shadows.naive_powerful_bound_false
+-- Shadows/QualityBank (idea 9: machine-checked high-quality triples)
+#print axioms ShtukaHeight.Shadows.rad_prime_pow
+#print axioms ShtukaHeight.Shadows.lt_quality_of_pow_lt
+#print axioms ShtukaHeight.Shadows.quality_1_8_9
+#print axioms ShtukaHeight.Shadows.quality_3_125_128
+#print axioms ShtukaHeight.Shadows.quality_reyssat
+#print axioms ShtukaHeight.Shadows.exists_quality_gt_one
+-- Shadows/AbcCounting (idea 2: counting form)
+#print axioms ShtukaHeight.Shadows.abc_iff_finiteExceptions
+#print axioms ShtukaHeight.Shadows.exceptions_nonempty

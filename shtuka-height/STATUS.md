@@ -10,7 +10,7 @@ no skips. The full conjecture is OPEN and is *not* claimed here. What is proved
 is either (a) unconditional sub-family results, or (b) conditional reductions
 with every hypothesis explicit. Nothing conditional is dressed up as abc.
 
-Full library builds clean (`lake build` — 8725 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
+Full library builds clean (`lake build` — 8727 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
 
 ## Proved theorems (gap-free, standard three axioms, non-vacuous)
 
@@ -44,6 +44,15 @@ Full library builds clean (`lake build` — 8725 jobs). Audit: `ShtukaHeight/Aud
 | `powerful_eq_prod`, `log_powerful_eq_excess` | `Shadows/PowerfulSplit` | `P(c) = ∏ p^(v_p(c)−1)`, so `log P(c) = Σ (v_p(c)−1)·log p` |
 | `abc_iff_localExcess` | `Shadows/PowerfulSplit` | **abc ⟺ `LocalExcessBound`**: `excess c ≤ log rad a + log rad b + ε·log rad(abc) + C` |
 | `powerfulSplit_sat`, `excess_nine` | `Shadows/PowerfulSplit` | non-vacuity on `1+8=9`: `P(9)=3`, `excess 9 = log 3` |
+
+### Counting form (idea 2) and witness bank (idea 9)
+| Theorem | Module | What it says |
+|---|---|---|
+| `abc_iff_finiteExceptions` | `Shadows/AbcCounting` | **abc ⟺ `FiniteExceptions`**: for each ε > 0 only finitely many triples have `rad(abc)^(1+ε) < c` |
+| `exceptions_nonempty` | `Shadows/AbcCounting` | non-vacuity: `1+8=9` is an exception at level ε = 1/5 |
+| `quality_1_8_9`, `quality_3_125_128` | `Shadows/QualityBank` | quality `q = log c / log rad(abc)` exceeds 6/5 and 7/5 respectively |
+| `quality_reyssat` | `Shadows/QualityBank` | Reyssat's `2 + 3^10·109 = 23^5`: `rad(abc) = 15042`, `q > 8/5` |
+| `exists_quality_gt_one` | `Shadows/QualityBank` | quality above 1 occurs |
 
 ### Boundary results (ideas 3 + 6 + 8) — where constant bounds provably die
 | Theorem | Module | What it says |
@@ -80,6 +89,7 @@ Full library builds clean (`lake build` — 8725 jobs). Audit: `ShtukaHeight/Aud
 | `AbcConjecture` | `Conjecture/Statements` | OPEN |
 | `HeightHypothesis` (the shtuka hypothesis H) | `Conjecture/Statements` | OPEN — abc-strength |
 | `PowerfulSplitBound`, `LocalExcessBound` | `Shadows/PowerfulSplit` | OPEN — each proved *equivalent* to abc |
+| `FiniteExceptions` | `Shadows/AbcCounting` | OPEN — proved *equivalent* to abc |
 | `ProductFormulaRoute` | `Reductions/HeightPipeline` | OPEN — *weaker* than (H) (only the triples are constrained), yet still ⟹ abc |
 | ERH, Mordell, BSD, Bombieri–Lang, Hall, Pillai | — | would-be shadows of (H); conditional, deliberately not stubbed |
 
@@ -91,7 +101,8 @@ Full library builds clean (`lake build` — 8725 jobs). Audit: `ShtukaHeight/Aud
   they assume abc and do not advance it.
 - The (H) ⟹ abc pipeline is a **reduction**: (H) / `ProductFormulaRoute` ride as
   explicit un-discharged inputs. Proving (H) is at least as hard as proving abc.
-- `abc_iff_delta`, `abc_iff_powerfulSplit` and `abc_iff_localExcess` are exact
+- `abc_iff_delta`, `abc_iff_powerfulSplit`, `abc_iff_localExcess` and
+  `abc_iff_finiteExceptions` are exact
   reformulations: they isolate where abc is hard, they do not make it easier.
 - `naive_powerful_bound_false` corrects an earlier informal claim that
   `P(c) ≤ K·rad(abc)^ε` was equivalent to abc: it is false.
