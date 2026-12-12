@@ -10,7 +10,7 @@ no skips. The full conjecture is OPEN and is *not* claimed here. What is proved
 is either (a) unconditional sub-family results, or (b) conditional reductions
 with every hypothesis explicit. Nothing conditional is dressed up as abc.
 
-Full library builds clean (`lake build` — 8728 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
+Full library builds clean (`lake build` — 8729 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
 
 ## Proved theorems (gap-free, standard three axioms, non-vacuous)
 
@@ -75,6 +75,9 @@ Full library builds clean (`lake build` — 8728 jobs). Audit: `ShtukaHeight/Aud
 | `integerAdelic`, `integerAdelic_pos/neg` | `Reductions/IntegerAdelic` | **idea 5**: the genuine integer section of `n` (places ∞ and `p ∣ n`) as `AdelicData`; product formula PROVED; `pos = neg = log n` |
 | `integerAdelic_nonvacuous` | `Reductions/IntegerAdelic` | witness `n = 12`: `pos = neg = log 12 ≠ 0` |
 | `abc_iff_integerAdelic` | `Reductions/IntegerAdelic` | **abc ⟺ non-archimedean bound for the genuine section at `c`** — archimedean input now holds with equality |
+| `weilEncoding` | `Reductions/WeilEncoding` | **idea 4**: genuine geometric `AbcEncoding` on `ℙ¹(ℚ)`: Weil height `log max(|u|,v)`, floor = truncated counting function of `0 + 1 + ∞` |
+| `point_cases` | `Reductions/WeilEncoding` | every point is `0`, `1`, or comes from a positive coprime triple (three sign cases) |
+| `weil_heightHypothesis_iff_abc` | `Reductions/WeilEncoding` | **(H) on the Weil encoding ⟺ abc** (truncated Vojta for `ℙ¹ ∖ {0,1,∞}` over `ℚ`) — contrast `heightHypothesis_trivial_false` |
 | `abc_of_productFormulaRoute` | `Reductions/HeightPipeline` | `ProductFormulaRoute` ⟹ abc |
 | `productFormulaRoute_of_heightHypothesis` | `Reductions/HeightPipeline` | encoding + (H) ⟹ `ProductFormulaRoute` |
 | `abc_of_heightHypothesis_viaPF` | `Reductions/HeightPipeline` | **capstone**: (H) ⟹ abc, routed through `AdelicData` |
@@ -106,6 +109,8 @@ Full library builds clean (`lake build` — 8728 jobs). Audit: `ShtukaHeight/Aud
 - `abc_iff_integerAdelic` removes every modeling assumption from the Vojta
   chain: the product formula is proved and the archimedean side is exact.
   What is left is precisely the non-archimedean bound, i.e. abc itself.
+- `weil_heightHypothesis_iff_abc` shows (H) on a faithful geometric encoding is
+  exactly as strong as abc: the hypothesis is the right one, and it is open.
 - The (H) ⟹ abc pipeline is a **reduction**: (H) / `ProductFormulaRoute` ride as
   explicit un-discharged inputs. Proving (H) is at least as hard as proving abc.
 - `abc_iff_delta`, `abc_iff_powerfulSplit`, `abc_iff_localExcess` and

@@ -24,6 +24,7 @@ import ShtukaHeight.Shadows.AbcBoundary
 import ShtukaHeight.Shadows.QualityBank
 import ShtukaHeight.Shadows.AbcCounting
 import ShtukaHeight.Reductions.IntegerAdelic
+import ShtukaHeight.Reductions.WeilEncoding
 
 -- Core/ConditionalBound
 #print axioms ShtukaHeight.height_guided_bound
@@ -128,3 +129,9 @@ import ShtukaHeight.Reductions.IntegerAdelic
 #print axioms ShtukaHeight.Reductions.integerAdelic_neg
 #print axioms ShtukaHeight.Reductions.integerAdelic_nonvacuous
 #print axioms ShtukaHeight.Reductions.abc_iff_integerAdelic
+-- Reductions/WeilEncoding (idea 4: genuine geometric encoding, P^1 minus {0,1,inf})
+#print axioms ShtukaHeight.Reductions.num_den_div
+#print axioms ShtukaHeight.Reductions.point_cases
+#print axioms ShtukaHeight.Reductions.abc_log_triple
+#print axioms ShtukaHeight.Reductions.weil_heightHypothesis_iff_abc
+#print axioms ShtukaHeight.Reductions.weilEncoding_witness
