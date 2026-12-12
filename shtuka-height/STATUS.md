@@ -33,6 +33,9 @@ Full library builds clean (`lake build` — 2017 jobs). Audit: `ShtukaHeight/Aud
 | `semistable_of_constant_slope` | `Engine/Semistable` | if degree = μ·rank on every piece, the config is semistable |
 | `semistable_iff_quotient` | `Engine/Semistable` | semistable ⟺ every proper quotient has slope ≥ total (duality form) |
 | `exSemistable_semistable`, `exConfig_not_semistable` | `Engine/Semistable` | the predicate is satisfiable AND refutable (non-trivial both ways) |
+| `polynomial_abc_maxDeg` | `Shadows/PolynomialAbc` | function-field abc: each of deg a, b, c < deg rad(abc) (not all derivs zero) |
+| `polynomial_abc_degree_c` | `Shadows/PolynomialAbc` | **shadow 1 (function-field abc), unconditional**: deg c < deg rad(abc) |
+| `polynomial_abc_sat` | `Shadows/PolynomialAbc` | hypotheses satisfiable over ℚ[X] (a=X, b=1, c=-(X+1)) |
 
 ## Stated only — NOT proven (recorded as `def : Prop`, assert nothing)
 
@@ -40,7 +43,8 @@ Full library builds clean (`lake build` — 2017 jobs). Audit: `ShtukaHeight/Aud
 |---|---|---|
 | `AbcConjecture` | `Conjecture/Statements` | OPEN |
 | `HeightHypothesis` (the shtuka hypothesis H) | `Conjecture/Statements` | OPEN |
-| eight shadows, BSD, Bombieri–Lang, Hall, Pillai | — | not formalized; each is conditional on H — deliberately omitted (a conditional theorem carries an assumption, which fails the bar) |
+| integer abc, ERH, Mordell, BSD, Bombieri–Lang, Hall, Pillai | — | conditional on open H — deliberately omitted (a conditional theorem carries an assumption, which fails the bar) |
+| **function-field abc (shadow 1)** | `Shadows/PolynomialAbc` | **PROVED unconditionally** — the one shadow whose analytic core (Mason–Stothers) is already a Mathlib theorem |
 
 ## Honest caveats surfaced during the build
 - `abc_iff_delta` is a definitional log-transform, not progress on abc. It uses `1 ≤ rad` (slightly stronger than the `0 < rad` strictly needed).

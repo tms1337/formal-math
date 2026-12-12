@@ -12,6 +12,7 @@ import ShtukaHeight.Engine.HNPolygon
 import ShtukaHeight.Engine.Semistable
 import ShtukaHeight.Negative.NoFiniteFieldHeight
 import ShtukaHeight.Conjecture.Radical
+import ShtukaHeight.Shadows.PolynomialAbc
 
 -- Core/ConditionalBound
 #print axioms ShtukaHeight.height_guided_bound
@@ -53,3 +54,7 @@ import ShtukaHeight.Conjecture.Radical
 #print axioms ShtukaHeight.Engine.semistable_iff_quotient
 #print axioms ShtukaHeight.Engine.exSemistable_semistable
 #print axioms ShtukaHeight.Engine.exConfig_not_semistable
+-- Shadows/PolynomialAbc (unconditional function-field abc)
+#print axioms ShtukaHeight.Shadows.polynomial_abc_maxDeg
+#print axioms ShtukaHeight.Shadows.polynomial_abc_degree_c
+#print axioms ShtukaHeight.Shadows.polynomial_abc_sat
