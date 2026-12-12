@@ -10,7 +10,7 @@ no skips. The full conjecture is OPEN and is *not* claimed here. What is proved
 is either (a) unconditional sub-family results, or (b) conditional reductions
 with every hypothesis explicit. Nothing conditional is dressed up as abc.
 
-Full library builds clean (`lake build` — 8732 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
+Full library builds clean (`lake build` — 8733 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
 
 ## Proved theorems (gap-free, standard three axioms, non-vacuous)
 
@@ -81,6 +81,7 @@ Full library builds clean (`lake build` — 8732 jobs). Audit: `ShtukaHeight/Aud
 | `card_badC_le` | `Shadows/AbcAlmostAll` | `#{c ≤ N : P(c) > T} ≤ 2N / (⌊√T⌋ + 1)` (multiples of `m²` + telescoping `Σ 1/m²`) |
 | `card_exceptions_le` | `Shadows/AbcAlmostAll` | **`#{coprime (a,b): a+b ≤ N, c > T·rad(abc)} ≤ 2N² / (⌊√T⌋ + 1)`** — with `T = N^δ` the exceptions are a vanishing fraction of all pairs |
 | `exceptionPairs_nonempty` | `Shadows/AbcAlmostAll` | non-vacuity: `1+8=9` is an exception at `T = 1` |
+| `card_exceptionsFn_le` | `Shadows/AbcAlmostAllMono` | per-triple threshold: for monotone `f` and any `L`, `#{coprime (a,b): a+b ≤ N, c > f(c)·rad(abc)} ≤ L² + 2N² / (⌊√f(L)⌋ + 1)` |
 
 ### Conditional reduction (H) ⟹ abc — pipeline, (H) un-discharged
 | Theorem | Module | What it says |

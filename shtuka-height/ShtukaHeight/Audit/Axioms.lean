@@ -28,6 +28,7 @@ import ShtukaHeight.Reductions.WeilEncoding
 import ShtukaHeight.Shadows.FreySzpiro
 import ShtukaHeight.Shadows.TwoSided
 import ShtukaHeight.Shadows.AbcAlmostAll
+import ShtukaHeight.Shadows.AbcAlmostAllMono
 
 -- Core/ConditionalBound
 #print axioms ShtukaHeight.height_guided_bound
@@ -162,3 +163,6 @@ import ShtukaHeight.Shadows.AbcAlmostAll
 #print axioms ShtukaHeight.Shadows.card_exceptionPairs_le_mul
 #print axioms ShtukaHeight.Shadows.card_exceptions_le
 #print axioms ShtukaHeight.Shadows.exceptionPairs_nonempty
+-- Shadows/AbcAlmostAllMono (per-triple threshold version of almost-all)
+#print axioms ShtukaHeight.Shadows.exceptionPairsFn_subset
+#print axioms ShtukaHeight.Shadows.card_exceptionsFn_le

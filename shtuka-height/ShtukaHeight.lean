@@ -31,3 +31,4 @@ import ShtukaHeight.Reductions.WeilEncoding
 import ShtukaHeight.Shadows.FreySzpiro
 import ShtukaHeight.Shadows.TwoSided
 import ShtukaHeight.Shadows.AbcAlmostAll
+import ShtukaHeight.Shadows.AbcAlmostAllMono
