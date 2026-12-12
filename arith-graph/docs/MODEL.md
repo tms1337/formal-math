@@ -30,9 +30,9 @@ Every exact statement below is the bridge principle plus one local computation a
 |---|---|---|---|
 | R1 | Density of n with n/rad n = d is 6/(π² d ψ(rad d)), where ψ(r) = ∏_{p\|r}(p+1). | Residue at s = 1 of the Euler product. | checked to 6 digits; known (OEIS A181799) |
 | R2 | E[E_k] = Σ_p log p / (p^k (p − 1)). | P(v_p ≥ j) = p^(−j). | checked |
-| R3 | Cov(E(n), E(n+h)) = Σ_p C_p(h). C_p = −(log p/(p(p−1)))² if p² ∤ h; otherwise a positive local term set by v_p(h). | Different primes are independent by CRT; p² ∤ h makes the two exponents disjoint. | checked for h ∈ {1, 2, 4, 8, 9, 12, 16, 18, 36}, error < 0.1% |
-| R4 | **Triple law.** For coprime a + b = c: P(p \| abc) = 3/(p+1), and the multiplicity is geometric with ratio 1/p, independently over p. So abc is a Kubilius integer with presence 3/(p+1) instead of 1/p. At p = 2 the presence is 1, which is the classical fact that one of a, b, c is even. | Local count: (a, b) mod p not both 0 gives p² − 1 pairs, of which 3(p − 1) put p into exactly one of a, b, c. | checked for p ≤ 13 on 1.8M triples |
-| R5 | Mean total excess of a coprime triple is 3 Σ log p/(p² − 1) = −3ζ′(2)/ζ(2) ≈ 1.71. | R4, then R2 with presence 3/(p+1). | checked |
+| R3 | Cov(E(n), E(n+h)) = Σ_p C_p(h). C_p = −(log p/(p(p−1)))² if p² ∤ h; otherwise a positive local term set by v_p(h). | Different primes are independent by CRT; p² ∤ h makes the two exponents disjoint. | checked for h ∈ {1, 2, 4, 8, 9, 12, 16, 18, 36}, error < 0.1%; closed form not found in a short search |
+| R4 | **Triple law.** For coprime a + b = c: P(p \| abc) = 3/(p+1), and the multiplicity is geometric with ratio 1/p, independently over p. So abc is a Kubilius integer with presence 3/(p+1) instead of 1/p. At p = 2 the presence is 1, which is the classical fact that one of a, b, c is even. | Local count: (a, b) mod p not both 0 gives p² − 1 pairs, of which 3(p − 1) put p into exactly one of a, b, c. | checked for p ≤ 13 on 1.8M triples; the density 3/(p+1) is stated on M. Wedd's abc web page; the full model (geometric multiplicity, independence across primes) was not found in a short search |
+| R5 | Mean total excess of a coprime triple is 3 Σ log p/(p² − 1) = −3ζ′(2)/ζ(2) ≈ 1.71. | R4, then R2 with presence 3/(p+1). | checked; not found in a short search |
 | R6 | Tail: P(E > t) = e^(−t + o(t)); the same holds for the triple total. | The exponential moment E[e^(θE)] is finite iff θ < 1. | checked |
 | R7 | In G_N: components are one giant component, the vertex 1, and the primes in (N/2, N]. | p ≤ N/2 is joined to 2p, which is joined to 2; a composite has a factor ≤ √N. | proved; known (OEIS A297616) |
 | R8 | In G_N: P(n ~ n+h) = 1 − φ(h)/h. The degree of n is N(1 − φ(n)/n) + o(N). | gcd(n, n+h) = gcd(n, h). | elementary |
@@ -43,11 +43,11 @@ Every exact statement below is the bridge principle plus one local computation a
 
 | This frame | Other theory | Transfer |
 |---|---|---|
-| μ_s and L | Primon gas (statistical mechanics) | ζ is the partition function; s = 1 is the Hagedorn point. |
+| μ_s and L | Primon gas (statistical mechanics; Julia 1990, Spector 1990) | ζ is the partition function; s = 1 is the Hagedorn point. |
 | v(n) on n ≤ x | Kubilius model (probabilistic number theory) | Exact up to exp(−u log u (1+o(1))) + x^(−1+ε). |
 | Normalised large edge lengths log p / log n | Cycle lengths of a random permutation; Poisson–Dirichlet(1) | "n is prime" (≈ 1/log n) corresponds to "the permutation is one cycle" (= 1/n). |
-| G_N | Random intersection graph | Degree distribution = distribution of φ(n)/n. |
-| Graph zeta of a finite graph | Ihara zeta | Graph RH ⇔ Ramanujan graph. |
+| G_N | Random intersection graph (the graph itself: Corso 2004) | Degree distribution = distribution of φ(n)/n, which is continuous (Schoenberg 1928). |
+| Graph zeta of a finite graph | Ihara zeta | Graph RH ⇔ Ramanujan graph (Sunada 1986). |
 | Excess along runs | Point processes, quasicrystals | √m variance ⇔ hyperuniformity; pure-point diffraction of k-free integers. |
 | abc triple | Kubilius integer with presence 3/(p+1) (R4) | The abc heuristic becomes a tail estimate for one random integer. |
 
