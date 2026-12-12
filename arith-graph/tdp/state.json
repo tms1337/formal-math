@@ -1,6 +1,6 @@
 {
   "Walk": {
-    "ts": 1797112916,
+    "ts": 1797113694,
     "c1": "green",
     "axioms": {
       "ArithGraph.walkLen_eq_log": [
@@ -30,7 +30,7 @@
     "red_reason": "Tests/WalkTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "Trace": {
-    "ts": 1797112925,
+    "ts": 1797113703,
     "c1": "green",
     "axioms": {
       "ArithGraph.trace_adjMatrix_pow": [
@@ -45,7 +45,7 @@
     "red_reason": "Tests/TraceTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "FibWalk": {
-    "ts": 1797112934,
+    "ts": 1797113713,
     "c1": "green",
     "axioms": {
       "ArithGraph.fibM_pow_succ": [
@@ -65,7 +65,7 @@
     "red_reason": "Tests/FibWalkTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "Proximity": {
-    "ts": 1797112944,
+    "ts": 1797113723,
     "c1": "green",
     "axioms": {
       "ArithGraph.prox_lt_iff": [
@@ -85,7 +85,7 @@
     "red_reason": "Tests/ProximityTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "Spectral": {
-    "ts": 1797112953,
+    "ts": 1797113733,
     "c1": "green",
     "axioms": {
       "ArithGraph.stripRH_of_riemannHypothesis": [
@@ -105,7 +105,7 @@
     "red_reason": "Tests/SpectralTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "AbcGraph": {
-    "ts": 1797112963,
+    "ts": 1797113743,
     "c1": "green",
     "axioms": {
       "ArithGraph.abcGraph_iff_classical": [
@@ -130,7 +130,7 @@
     "red_reason": "Tests/AbcGraphTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "Dictionary": {
-    "ts": 1797112972,
+    "ts": 1797113752,
     "c1": "green",
     "axioms": {
       "ArithGraph.dictionary": [
@@ -145,7 +145,7 @@
     "red_reason": "Tests/DictionaryTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "NineFacts": {
-    "ts": 1797112981,
+    "ts": 1797113762,
     "c1": "green",
     "axioms": {
       "ArithGraph.nineFacts_encoded": [
@@ -162,7 +162,7 @@
     "red_reason": "Tests/NineFactsTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "Height": {
-    "ts": 1797113512,
+    "ts": 1797113772,
     "c1": "green",
     "axioms": {
       "ArithGraph.ht_nonneg": [
@@ -187,7 +187,7 @@
     "red_reason": "Tests/HeightTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L1_Abstractions/Height.olean' of module ArithGraph.L1_Abstractions.Height does not exist"
   },
   "ZilberPink": {
-    "ts": 1797113521,
+    "ts": 1797113782,
     "c1": "green",
     "axioms": {
       "ArithGraph.norm_eq_one_of_isTorsion": [
@@ -222,7 +222,7 @@
     "red_reason": "Tests/ZilberPinkTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L3_Instances/ZilberPink.olean' of module ArithGraph.L3_Instances.ZilberPink does not exist"
   },
   "Shtuka": {
-    "ts": 1797113531,
+    "ts": 1797113792,
     "c1": "green",
     "axioms": {
       "ArithGraph.stripRH_of_hilbertPolya": [
@@ -242,7 +242,7 @@
     "red_reason": "Tests/ShtukaTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L1_Abstractions/Shtuka.olean' of module ArithGraph.L1_Abstractions.Shtuka does not exist"
   },
   "Skolem": {
-    "ts": 1797113541,
+    "ts": 1797113802,
     "c1": "green",
     "axioms": {
       "ArithGraph.skolem_order_one": [
@@ -267,18 +267,79 @@
     "red_reason": "Tests/SkolemTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L3_Instances/Skolem.olean' of module ArithGraph.L3_Instances.Skolem does not exist"
   },
   "Mordell": {
+    "ts": 1797113811,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.finite_of_mordellGraphFor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.fermat_quartic_points": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.mordell_fermat_quartic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.mordell_line_false": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "green",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/MordellTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L3_Instances/Mordell.olean' of module ArithGraph.L3_Instances.Mordell does not exist"
   },
   "Vojta": {
+    "ts": 1797113821,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.vojtaP1_iff_abcGraph": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "green",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/VojtaTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L4_Routes/Vojta.olean' of module ArithGraph.L4_Routes.Vojta does not exist"
   },
   "DictionaryFive": {
+    "ts": 1797113830,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.dictionary_five": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "green",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/DictionaryFiveTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L6_Top/DictionaryFive.olean' of module ArithGraph.L6_Top.DictionaryFive does not exist"
   },
   "AllNine": {
+    "ts": 1797113840,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.allNine_encoded": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "exempt",
+    "c2_note": "sorryAx exempt: OPEN",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/AllNineTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L6_Top/AllNine.olean' of module ArithGraph.L6_Top.AllNine does not exist"
   }

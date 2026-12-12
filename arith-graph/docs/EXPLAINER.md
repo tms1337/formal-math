@@ -32,7 +32,7 @@ The thesis of the dictionary: the multiplicative graph, seen through addition, l
 
 ## The Lean nodes
 
-All Lean code is in `ArithGraph/`, inside `namespace ArithGraph`. Seven nodes are proved and pass all three checks (compile, axioms, tests). `NineFacts` is an open leaf: a statement left as `sorry` on purpose. `Audit/STATUS.md` has one row per declaration.
+All Lean code is in `ArithGraph/`, inside `namespace ArithGraph`. Fourteen nodes are proved and pass all three checks (compile, axioms, tests); this section describes the first seven, and the five added facts are summarised in the tables below. `NineFacts` and `AllNine` are open leaves: a statement left as `sorry` on purpose. `Audit/STATUS.md` has one row per declaration.
 
 ### Walk (proved)
 
@@ -194,14 +194,14 @@ This packages the three results that have a graph statement as a single `Prop`. 
 | 0 | RH/GRH for Dirichlet L-functions (released Nov 2026) | every cover (here Dirichlet characters) has its spectrum on `Re s = 1/2` | `StripRH`, `TrivialCoverRamanujan` in node Spectral, for `ζ` only | machine-checked in Lean, as reported (not rechecked here) |
 | 1 | abc over number fields, with Szpiro | `walkLen c ≤ (1 + ε) · support(abc) + C` | `AbcGraph` in node AbcGraph, for `ℚ` only; bridge to classical abc proved | claimed, statement only |
 | 2 | effective Roth and subspace theorem | proximity of a rational node to an algebraic end is at most `(2 + ε) · length` | `RothGraph` in node Proximity, ineffective and for `ℝ` only | claimed, statement only |
-| 3 | effective Mordell and Shafarevich | finiteness of rational points and of covers with bounded ramification, with explicit bounds | not yet | claimed, statement only |
-| 4 | Vojta and Bombieri-Lang | proximity + curvature-length ≤ ε · length + cover cost + C | not yet | claimed, statement only |
-| 5 | effective Zilber-Pink for mixed Shimura varieties | not yet translated | not yet | claimed, statement only |
-| 6 | candidate definition of absolute shtuki | not yet translated | not yet | definition (candidate), proofs withheld |
+| 3 | effective Mordell and Shafarevich | the rational nodes of a curve of genus ≥ 2 lie in one ball of the height | node Mordell: `MordellGraphFor`; proved for x⁴ + y⁴ = 1 (ball of radius 0, via FLT 4) and false for the line x + y = 1 | claimed, statement only |
+| 4 | Vojta and Bombieri-Lang | proximity + curvature-length ≤ ε · length + cover cost + C | node Vojta: `VojtaP1` on P¹ minus {0, 1, ∞}, proved equivalent to `AbcGraph` | claimed, statement only |
+| 5 | effective Zilber-Pink for mixed Shimura varieties | special (torsion) points on a curve in 𝔾ₘ² are finite unless the curve is special | node ZilberPink: `LangGm2` stated; proved for x + y = 1 (exactly the sixth-root pairs) | claimed, statement only |
+| 6 | candidate definition of absolute shtuki | the operator `A_s` whose spectrum is the zeros (my stand-in; the real definition is withheld) | node Shtuka: `HilbertPolya` ⇒ `StripRH` proved; finite graphs: u-coefficient of det(1 − uA) is −trace A = 0 | definition (candidate), proofs withheld |
 | 7 | new proof of ERH, Artin and Dedekind | every cover is Ramanujan, with `ζ` of each cover the determinant of its graph | `TrivialCoverRamanujan` only for `F = ℚ`; the rest not yet | claimed, statement only |
-| 8 | Skolem decidability | decidability of questions about linear recurrences (walk counts) | `fib_eq_walks` shows one recurrence as a walk count; decidability not yet | claimed, statement only |
+| 8 | Skolem decidability | the zeros of a walk count (M^k)ᵢⱼ are a finite set plus arithmetic progressions | node Skolem: `SkolemGraph` stated (Skolem–Mahler–Lech shape, not decidability); proved for order 1 and for Fibonacci | claimed, statement only |
 
-The numbering 1 to 8 is the order of the 8 Dec 2026 list. Proofs and key definitions of items 1 to 8 are withheld, so the "form in the graph world" column is my reading of the statements and not something the author has confirmed. Rows 5 and 6 have no translation because I do not have a graph picture for them.
+The numbering 1 to 8 is the order of the 8 Dec 2026 list. Proofs and key definitions of items 1 to 8 are withheld, so the "form in the graph world" column is my reading of the statements and not something the author has confirmed. Rows 5, 6 and 8 are encoded through stand-ins (a single line in 𝔾ₘ², a Hilbert–Pólya operator, the Skolem–Mahler–Lech shape); the general statements of the archive are not restated here.
 
 ## What is proved and what is only analogy
 
@@ -214,7 +214,15 @@ Proved in Lean (axioms: `propext`, `Classical.choice`, `Quot.sound`, per `tdp/st
 - Graph abc is equivalent to classical abc, the tower form implies it, and it fails at `ε = 0, C = 0` because of `1 + 8 = 9` (AbcGraph).
 - All of these bridges as one theorem, `dictionary` (Dictionary).
 
-Open on purpose: `nineFacts_encoded : StripRH ∧ AbcGraph ∧ RothGraph` (NineFacts).
+- Northcott over ℚ: a ball of finite height radius holds finitely many rationals (Height).
+- Every rational point of x⁴ + y⁴ = 1 has height 0, so there are finitely many; the line x + y = 1 has no such ball (Mordell).
+- Vojta on P¹ minus {0, 1, ∞} is equivalent to graph abc (Vojta).
+- The torsion points of 𝔾ₘ² on x + y = 1 are finite: the two sixth-root pairs (ZilberPink).
+- A self-adjoint operator carrying the zeros gives `StripRH`; for a finite graph the u-coefficient of det(1 − uA) is 0 (Shtuka).
+- An order-1 recurrence vanishes iff u₀ = 0 or c = 0; the Fibonacci walk count vanishes only at k = 0 (Skolem).
+- All of these as one theorem, `dictionary_five` (DictionaryFive).
+
+Open on purpose: `nineFacts_encoded : StripRH ∧ AbcGraph ∧ RothGraph` (NineFacts) and `allNine_encoded : StripRH ∧ AbcGraph ∧ RothGraph ∧ VojtaP1 ∧ LangGm2 ∧ HilbertPolya ∧ SkolemGraph` (AllNine). Of these, `LangGm2` and `SkolemGraph` are known theorems that are not proved here; the others are open problems or claimed results.
 
 Not proved anywhere in this project:
 - None of the nine results. `StripRH`, `AbcGraph`, `RothGraph` are definitions or hypotheses.
