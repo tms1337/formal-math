@@ -20,7 +20,7 @@ Basic identity: E_{μ_s}[e^(−tL)] = ζ(s + t)/ζ(s). So μ_s is the Gibbs meas
 
 **Additive functionals split over primes.** If F(v) = Σ_p f_p(v_p), then every cumulant of F under μ_s is the sum over p of the cumulants of f_p. The same holds for natural density on integers, in the limit s → 1⁺, whenever the per-prime sums converge.
 
-The quantitative form of the bridge is the Kubilius model: on n ≤ x, the joint law of (v_p(n))_{p ≤ y} is within total-variation distance about e^(−u log u) of the independent model, where u = log x / log y.
+The quantitative form of the bridge is the Kubilius model: on n ≤ x, the joint law of (v_p(n))_{p ≤ y} is within total-variation distance ≪ exp(−u log u (1 + o(1))) + x^(−1+ε) of the independent model, where u = log x / log y (Tenenbaum, "Crible d'Ératosthène et modèle de Kubilius", 1999, as restated in later papers; the exact form of his Théorème 1 is not checked here).
 
 Every exact statement below is the bridge principle plus one local computation at each prime.
 
@@ -44,7 +44,7 @@ Every exact statement below is the bridge principle plus one local computation a
 | This frame | Other theory | Transfer |
 |---|---|---|
 | μ_s and L | Primon gas (statistical mechanics) | ζ is the partition function; s = 1 is the Hagedorn point. |
-| v(n) on n ≤ x | Kubilius model (probabilistic number theory) | Exact up to e^(−u log u). |
+| v(n) on n ≤ x | Kubilius model (probabilistic number theory) | Exact up to exp(−u log u (1+o(1))) + x^(−1+ε). |
 | Normalised large edge lengths log p / log n | Cycle lengths of a random permutation; Poisson–Dirichlet(1) | "n is prime" (≈ 1/log n) corresponds to "the permutation is one cycle" (= 1/n). |
 | G_N | Random intersection graph | Degree distribution = distribution of φ(n)/n. |
 | Graph zeta of a finite graph | Ihara zeta | Graph RH ⇔ Ramanujan graph. |
