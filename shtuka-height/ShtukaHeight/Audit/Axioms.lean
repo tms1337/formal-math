@@ -25,6 +25,7 @@ import ShtukaHeight.Shadows.QualityBank
 import ShtukaHeight.Shadows.AbcCounting
 import ShtukaHeight.Reductions.IntegerAdelic
 import ShtukaHeight.Reductions.WeilEncoding
+import ShtukaHeight.Shadows.FreySzpiro
 
 -- Core/ConditionalBound
 #print axioms ShtukaHeight.height_guided_bound
@@ -135,3 +136,10 @@ import ShtukaHeight.Reductions.WeilEncoding
 #print axioms ShtukaHeight.Reductions.abc_log_triple
 #print axioms ShtukaHeight.Reductions.weil_heightHypothesis_iff_abc
 #print axioms ShtukaHeight.Reductions.weilEncoding_witness
+-- Shadows/FreySzpiro (inspiration rank 1: abc => Frey-Szpiro => abc(3/2))
+#print axioms ShtukaHeight.Shadows.freyCurve_Δ
+#print axioms ShtukaHeight.Shadows.freyCurve_Δ_witness
+#print axioms ShtukaHeight.Shadows.c_le_two_mul
+#print axioms ShtukaHeight.Shadows.abc_implies_freySzpiro
+#print axioms ShtukaHeight.Shadows.freySzpiro_implies_weakAbc
+#print axioms ShtukaHeight.Shadows.abc_implies_weakAbc_three_halves

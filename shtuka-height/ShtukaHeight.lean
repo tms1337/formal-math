@@ -28,3 +28,4 @@ import ShtukaHeight.Shadows.QualityBank
 import ShtukaHeight.Shadows.AbcCounting
 import ShtukaHeight.Reductions.IntegerAdelic
 import ShtukaHeight.Reductions.WeilEncoding
+import ShtukaHeight.Shadows.FreySzpiro

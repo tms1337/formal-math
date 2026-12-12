@@ -10,7 +10,7 @@ no skips. The full conjecture is OPEN and is *not* claimed here. What is proved
 is either (a) unconditional sub-family results, or (b) conditional reductions
 with every hypothesis explicit. Nothing conditional is dressed up as abc.
 
-Full library builds clean (`lake build` — 8729 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
+Full library builds clean (`lake build` — 8730 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
 
 ## Proved theorems (gap-free, standard three axioms, non-vacuous)
 
@@ -53,6 +53,14 @@ Full library builds clean (`lake build` — 8729 jobs). Audit: `ShtukaHeight/Aud
 | `quality_1_8_9`, `quality_3_125_128` | `Shadows/QualityBank` | quality `q = log c / log rad(abc)` exceeds 6/5 and 7/5 respectively |
 | `quality_reyssat` | `Shadows/QualityBank` | Reyssat's `2 + 3^10·109 = 23^5`: `rad(abc) = 15042`, `q > 8/5` |
 | `exists_quality_gt_one` | `Shadows/QualityBank` | quality above 1 occurs |
+
+### Frey–Szpiro sandwich — abc ⟹ FreySzpiro ⟹ abc with exponent 3/2
+| Theorem | Module | What it says |
+|---|---|---|
+| `freyCurve_Δ` (+`_witness`) | `Shadows/FreySzpiro` | the Frey curve `y² = x(x−a)(x+b)` as a Mathlib `WeierstrassCurve ℤ` has `Δ = 16a²b²(a+b)²`; `Δ = 82944` for `1+8=9` |
+| `abc_implies_freySzpiro` | `Shadows/FreySzpiro` | abc ⟹ `16(abc)² ≤ C·rad(abc)^(6+ε)` |
+| `freySzpiro_implies_weakAbc` | `Shadows/FreySzpiro` | that Szpiro-type bound ⟹ abc with exponent 3/2 (`c ≤ C·rad(abc)^(3/2+ε)`) |
+| `abc_implies_weakAbc_three_halves` | `Shadows/FreySzpiro` | the sandwich composed |
 
 ### Boundary results (ideas 3 + 6 + 8) — where constant bounds provably die
 | Theorem | Module | What it says |
@@ -97,6 +105,7 @@ Full library builds clean (`lake build` — 8729 jobs). Audit: `ShtukaHeight/Aud
 | `HeightHypothesis` (the shtuka hypothesis H) | `Conjecture/Statements` | OPEN — abc-strength |
 | `PowerfulSplitBound`, `LocalExcessBound` | `Shadows/PowerfulSplit` | OPEN — each proved *equivalent* to abc |
 | `FiniteExceptions` | `Shadows/AbcCounting` | OPEN — proved *equivalent* to abc |
+| `FreySzpiro`, `WeakAbc θ` | `Shadows/FreySzpiro` | OPEN — `FreySzpiro` uses `rad(abc)` in place of the conductor (they agree up to a power of 2; that fact is NOT formalized) |
 | `ProductFormulaRoute` | `Reductions/HeightPipeline` | OPEN — *weaker* than (H) (only the triples are constrained), yet still ⟹ abc |
 | ERH, Mordell, BSD, Bombieri–Lang, Hall, Pillai | — | would-be shadows of (H); conditional, deliberately not stubbed |
 
