@@ -8,6 +8,7 @@ import ShtukaHeight.Core.QuadraticHeight
 import ShtukaHeight.Core.Delta
 import ShtukaHeight.Engine.Slope
 import ShtukaHeight.Engine.HNPolygon
+import ShtukaHeight.Engine.Semistable
 import ShtukaHeight.Negative.NoFiniteFieldHeight
 import ShtukaHeight.Conjecture.Statements
 import ShtukaHeight.Conjecture.Radical

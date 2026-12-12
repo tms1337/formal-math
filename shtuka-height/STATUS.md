@@ -29,6 +29,10 @@ Full library builds clean (`lake build` — 2017 jobs). Audit: `ShtukaHeight/Aud
 | `slope_mem_Icc_subComplement` | `Engine/HNPolygon` | total slope is the mediant of a sub-family's slope and its complement's (core HN mediant identity) |
 | `subSlope_le_iff_le_complementSlope` | `Engine/HNPolygon` | a sub is non-destabilizing ⟺ its complementary quotient is (HN duality) |
 | `subComplement_sat` | `Engine/HNPolygon` | non-vacuity witness (`Fin 2`, sub `{0}`, complement `{1}`) |
+| `Semistable` (def) + `subSlope_carrier` | `Engine/Semistable` | semistable = no sub-family beats the total slope |
+| `semistable_of_constant_slope` | `Engine/Semistable` | if degree = μ·rank on every piece, the config is semistable |
+| `semistable_iff_quotient` | `Engine/Semistable` | semistable ⟺ every proper quotient has slope ≥ total (duality form) |
+| `exSemistable_semistable`, `exConfig_not_semistable` | `Engine/Semistable` | the predicate is satisfiable AND refutable (non-trivial both ways) |
 
 ## Stated only — NOT proven (recorded as `def : Prop`, assert nothing)
 

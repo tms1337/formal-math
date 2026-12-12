@@ -9,6 +9,7 @@ import ShtukaHeight.Core.QuadraticHeight
 import ShtukaHeight.Core.Delta
 import ShtukaHeight.Engine.Slope
 import ShtukaHeight.Engine.HNPolygon
+import ShtukaHeight.Engine.Semistable
 import ShtukaHeight.Negative.NoFiniteFieldHeight
 import ShtukaHeight.Conjecture.Radical
 
@@ -44,3 +45,11 @@ import ShtukaHeight.Conjecture.Radical
 #print axioms ShtukaHeight.Engine.slope_mem_Icc_subComplement
 #print axioms ShtukaHeight.Engine.subSlope_le_iff_le_complementSlope
 #print axioms ShtukaHeight.Engine.subComplement_sat
+-- Engine/Semistable
+#print axioms ShtukaHeight.Engine.subSlope_carrier
+#print axioms ShtukaHeight.Engine.subSlope_eq_of_constant
+#print axioms ShtukaHeight.Engine.slope_eq_of_constant
+#print axioms ShtukaHeight.Engine.semistable_of_constant_slope
+#print axioms ShtukaHeight.Engine.semistable_iff_quotient
+#print axioms ShtukaHeight.Engine.exSemistable_semistable
+#print axioms ShtukaHeight.Engine.exConfig_not_semistable
