@@ -1,0 +1,34 @@
+{
+  "Walk": {
+    "red": true,
+    "red_reason": "Tests/WalkTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
+  },
+  "Trace": {
+    "red": true,
+    "red_reason": "Tests/TraceTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
+  },
+  "FibWalk": {
+    "red": true,
+    "red_reason": "Tests/FibWalkTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
+  },
+  "Proximity": {
+    "red": true,
+    "red_reason": "Tests/ProximityTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
+  },
+  "Spectral": {
+    "red": true,
+    "red_reason": "Tests/SpectralTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
+  },
+  "AbcGraph": {
+    "red": true,
+    "red_reason": "Tests/AbcGraphTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
+  },
+  "Dictionary": {
+    "red": true,
+    "red_reason": "Tests/DictionaryTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
+  },
+  "NineFacts": {
+    "red": true,
+    "red_reason": "Tests/NineFactsTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
+  }
+}
