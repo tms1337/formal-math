@@ -10,7 +10,7 @@ no skips. The full conjecture is OPEN and is *not* claimed here. What is proved
 is either (a) unconditional sub-family results, or (b) conditional reductions
 with every hypothesis explicit. Nothing conditional is dressed up as abc.
 
-Full library builds clean (`lake build` — 8731 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
+Full library builds clean (`lake build` — 8732 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
 
 ## Proved theorems (gap-free, standard three axioms, non-vacuous)
 
@@ -73,6 +73,15 @@ Full library builds clean (`lake build` — 8731 jobs). Audit: `ShtukaHeight/Aud
 | `powerful_unbounded` | `Shadows/AbcBoundary` | `c / rad c` is unbounded over coprime triples |
 | `naive_powerful_bound_false` | `Shadows/AbcBoundary` | the naive `P(c) ≤ K·rad(abc)^(1/2)` is FALSE — the factor `rad a·rad b` is necessary |
 
+### abc for almost all triples (unconditional, elementary)
+| Theorem | Module | What it says |
+|---|---|---|
+| `powerful_le_sq` | `Shadows/AbcAlmostAll` | every `n > 0` has a square divisor `m²` with `P(n) ≤ m²` (via `n = m²·s`, `s` squarefree) |
+| `exception_powerful` | `Shadows/AbcAlmostAll` | `c > T·rad(abc)` ⟹ `P(c) > T` |
+| `card_badC_le` | `Shadows/AbcAlmostAll` | `#{c ≤ N : P(c) > T} ≤ 2N / (⌊√T⌋ + 1)` (multiples of `m²` + telescoping `Σ 1/m²`) |
+| `card_exceptions_le` | `Shadows/AbcAlmostAll` | **`#{coprime (a,b): a+b ≤ N, c > T·rad(abc)} ≤ 2N² / (⌊√T⌋ + 1)`** — with `T = N^δ` the exceptions are a vanishing fraction of all pairs |
+| `exceptionPairs_nonempty` | `Shadows/AbcAlmostAll` | non-vacuity: `1+8=9` is an exception at `T = 1` |
+
 ### Conditional reduction (H) ⟹ abc — pipeline, (H) un-discharged
 | Theorem | Module | What it says |
 |---|---|---|
@@ -129,6 +138,8 @@ Full library builds clean (`lake build` — 8731 jobs). Audit: `ShtukaHeight/Aud
 - `abc_iff_delta`, `abc_iff_powerfulSplit`, `abc_iff_localExcess` and
   `abc_iff_finiteExceptions` are exact
   reformulations: they isolate where abc is hard, they do not make it easier.
+- `card_exceptions_le` is an *almost-all* statement with threshold `N^δ`, not
+  `rad(abc)^ε`; the exceptional set is small but not empty, so this is not abc.
 - `naive_powerful_bound_false` corrects an earlier informal claim that
   `P(c) ≤ K·rad(abc)^ε` was equivalent to abc: it is false.
 - `Engine/*` is the elementary mediant/duality layer, not the full HN filtration.

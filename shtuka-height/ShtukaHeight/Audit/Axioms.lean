@@ -27,6 +27,7 @@ import ShtukaHeight.Reductions.IntegerAdelic
 import ShtukaHeight.Reductions.WeilEncoding
 import ShtukaHeight.Shadows.FreySzpiro
 import ShtukaHeight.Shadows.TwoSided
+import ShtukaHeight.Shadows.AbcAlmostAll
 
 -- Core/ConditionalBound
 #print axioms ShtukaHeight.height_guided_bound
@@ -152,3 +153,12 @@ import ShtukaHeight.Shadows.TwoSided
 #print axioms ShtukaHeight.Shadows.abc_minPowerful
 #print axioms ShtukaHeight.Shadows.abc_twoSquarefree_sat
 #print axioms ShtukaHeight.Shadows.abc_of_twoSidedBound
+-- Shadows/AbcAlmostAll (abc for almost all triples, unconditional, elementary)
+#print axioms ShtukaHeight.Shadows.powerful_le_sq
+#print axioms ShtukaHeight.Shadows.exception_powerful
+#print axioms ShtukaHeight.Shadows.card_badC_le_sum
+#print axioms ShtukaHeight.Shadows.sum_inv_sq_le
+#print axioms ShtukaHeight.Shadows.card_badC_le
+#print axioms ShtukaHeight.Shadows.card_exceptionPairs_le_mul
+#print axioms ShtukaHeight.Shadows.card_exceptions_le
+#print axioms ShtukaHeight.Shadows.exceptionPairs_nonempty
