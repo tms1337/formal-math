@@ -1,6 +1,6 @@
 {
   "Walk": {
-    "ts": 1797112564,
+    "ts": 1797112916,
     "c1": "green",
     "axioms": {
       "ArithGraph.walkLen_eq_log": [
@@ -30,7 +30,7 @@
     "red_reason": "Tests/WalkTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "Trace": {
-    "ts": 1797112700,
+    "ts": 1797112925,
     "c1": "green",
     "axioms": {
       "ArithGraph.trace_adjMatrix_pow": [
@@ -45,7 +45,7 @@
     "red_reason": "Tests/TraceTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "FibWalk": {
-    "ts": 1797112578,
+    "ts": 1797112934,
     "c1": "green",
     "axioms": {
       "ArithGraph.fibM_pow_succ": [
@@ -65,7 +65,7 @@
     "red_reason": "Tests/FibWalkTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "Proximity": {
-    "ts": 1797112632,
+    "ts": 1797112944,
     "c1": "green",
     "axioms": {
       "ArithGraph.prox_lt_iff": [
@@ -85,7 +85,7 @@
     "red_reason": "Tests/ProximityTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "Spectral": {
-    "ts": 1797112735,
+    "ts": 1797112953,
     "c1": "green",
     "axioms": {
       "ArithGraph.stripRH_of_riemannHypothesis": [
@@ -105,14 +105,59 @@
     "red_reason": "Tests/SpectralTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "AbcGraph": {
+    "ts": 1797112963,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.abcGraph_iff_classical": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.abcGraph_of_towerForm": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.abc_epsilon_zero_false": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "green",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/AbcGraphTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "Dictionary": {
+    "ts": 1797112972,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.dictionary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "green",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/DictionaryTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "NineFacts": {
+    "ts": 1797112981,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.nineFacts_encoded": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "exempt",
+    "c2_note": "sorryAx exempt: OPEN",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/NineFactsTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   }

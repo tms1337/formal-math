@@ -3,8 +3,9 @@ import Mathlib
 /-!
 # Proximity of two nodes at the infinite place
 
-`prox α x = -log |α - x|` is how long the roads to `α` and to `x` run together in the tree of
-the infinite place. Roth's theorem says a rational node of height `log y` shares at most
+`prox α x = -log |α - x|` is how close `x` is to `α` at the infinite place, the analogue of how long two
+roads run together in the tree of a prime (the infinite place has no tree; its picture is the
+hyperbolic plane). Roth's theorem says a rational node of height `log y` shares at most
 `(2 + ε) log y` of its road with an algebraic irrational end.
 -/
 
