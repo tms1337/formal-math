@@ -14,6 +14,7 @@ import ShtukaHeight.Negative.NoFiniteFieldHeight
 import ShtukaHeight.Conjecture.Radical
 import ShtukaHeight.Shadows.PolynomialAbc
 import ShtukaHeight.Reductions.AbcFromH
+import ShtukaHeight.Shadows.AbcSquarefree
 
 -- Core/ConditionalBound
 #print axioms ShtukaHeight.height_guided_bound
@@ -63,3 +64,9 @@ import ShtukaHeight.Reductions.AbcFromH
 #print axioms ShtukaHeight.Reductions.exp_log_bridge
 #print axioms ShtukaHeight.Reductions.abc_of_heightHypothesis
 #print axioms ShtukaHeight.Reductions.heightHypothesis_trivial_false
+-- Shadows/AbcSquarefree (unconditional abc on squarefree family)
+#print axioms ShtukaHeight.Shadows.rad_dvd_rad_of_dvd
+#print axioms ShtukaHeight.Shadows.rad_c_dvd_rad_abc
+#print axioms ShtukaHeight.Shadows.abc_defect
+#print axioms ShtukaHeight.Shadows.abc_squarefree
+#print axioms ShtukaHeight.Shadows.abc_squarefree_sat

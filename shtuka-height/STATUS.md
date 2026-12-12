@@ -39,6 +39,10 @@ Full library builds clean (`lake build` — 2017 jobs). Audit: `ShtukaHeight/Aud
 | `exp_log_bridge` | `Reductions/AbcFromH` | a log-linear bound exponentiates to `x ≤ e^C·r^(1+ε)` |
 | `abc_of_heightHypothesis` | `Reductions/AbcFromH` | **node N1**: an `AbcEncoding` interface + hypothesis (H) ⟹ `AbcConjecture` (reduction; (H) is an un-discharged input) |
 | `heightHypothesis_trivial_false` | `Reductions/AbcFromH` | on the trivial encoding (H) is false — the interface alone is vacuous, (H) carries all weight |
+| `rad_dvd_rad_of_dvd`, `rad_c_dvd_rad_abc` | `Shadows/AbcSquarefree` | radical is monotone; every prime of c divides abc, so rad c ∣ rad(abc) |
+| `abc_defect` | `Shadows/AbcSquarefree` | **all triples**: c ≤ (c / rad c)·rad(abc) — the abc defect is the powerful part of c |
+| `abc_squarefree` | `Shadows/AbcSquarefree` | **unconditional abc on squarefree family**: c squarefree ⟹ c ≤ rad(abc) (sharp, C=1 ε=0) |
+| `abc_squarefree_sat` | `Shadows/AbcSquarefree` | non-vacuity: 1+1=2, 2 ≤ rad(2) |
 
 ## Stated only — NOT proven (recorded as `def : Prop`, assert nothing)
 
