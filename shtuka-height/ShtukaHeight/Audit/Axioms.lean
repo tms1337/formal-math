@@ -18,6 +18,7 @@ import ShtukaHeight.Reductions.ProductFormula
 import ShtukaHeight.Reductions.ProductFormulaObject
 import ShtukaHeight.Reductions.HeightPipeline
 import ShtukaHeight.Shadows.AbcSquarefree
+import ShtukaHeight.Shadows.AbcConsequences
 
 -- Core/ConditionalBound
 #print axioms ShtukaHeight.height_guided_bound
@@ -83,3 +84,8 @@ import ShtukaHeight.Shadows.AbcSquarefree
 #print axioms ShtukaHeight.Shadows.abc_defect
 #print axioms ShtukaHeight.Shadows.abc_squarefree
 #print axioms ShtukaHeight.Shadows.abc_squarefree_sat
+-- Shadows/AbcConsequences (easy conditional shadows of abc)
+#print axioms ShtukaHeight.Shadows.abc_pow_bound
+#print axioms ShtukaHeight.Shadows.abc_radical_sq
+#print axioms ShtukaHeight.Shadows.abc_radical_cube
+#print axioms ShtukaHeight.Shadows.abc_triple_product

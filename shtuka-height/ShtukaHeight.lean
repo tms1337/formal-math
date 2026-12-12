@@ -21,3 +21,4 @@ import ShtukaHeight.Reductions.ProductFormulaObject
 import ShtukaHeight.Reductions.HeightPipeline
 
 import ShtukaHeight.Shadows.AbcSquarefree
+import ShtukaHeight.Shadows.AbcConsequences
