@@ -16,5 +16,6 @@ import ShtukaHeight.Conjecture.Radical
 import ShtukaHeight.Shadows.PolynomialAbc
 
 import ShtukaHeight.Reductions.AbcFromH
+import ShtukaHeight.Reductions.ProductFormula
 
 import ShtukaHeight.Shadows.AbcSquarefree

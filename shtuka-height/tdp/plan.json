@@ -1,0 +1,23 @@
+{
+  "project": "ShtukaHeight",
+  "params": {
+    "allowed_axioms": "Audit/ALLOWED.txt",
+    "max_lane_minutes": 20,
+    "witness_min_per_node": 2
+  },
+  "negative_list": [],
+  "nodes": [
+    {
+      "name": "ProductFormula",
+      "path": "ShtukaHeight/Reductions/ProductFormula.lean",
+      "layer": "Reductions",
+      "wave": 1,
+      "imports": [],
+      "owner": "lane-P",
+      "open": false,
+      "kind": "theorem",
+      "decls": ["logc_le_of_productFormula"],
+      "red_test": "Tests/ProductFormulaTest.lean"
+    }
+  ]
+}
