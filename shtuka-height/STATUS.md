@@ -36,6 +36,9 @@ Full library builds clean (`lake build` — 2017 jobs). Audit: `ShtukaHeight/Aud
 | `polynomial_abc_maxDeg` | `Shadows/PolynomialAbc` | function-field abc: each of deg a, b, c < deg rad(abc) (not all derivs zero) |
 | `polynomial_abc_degree_c` | `Shadows/PolynomialAbc` | **shadow 1 (function-field abc), unconditional**: deg c < deg rad(abc) |
 | `polynomial_abc_sat` | `Shadows/PolynomialAbc` | hypotheses satisfiable over ℚ[X] (a=X, b=1, c=-(X+1)) |
+| `exp_log_bridge` | `Reductions/AbcFromH` | a log-linear bound exponentiates to `x ≤ e^C·r^(1+ε)` |
+| `abc_of_heightHypothesis` | `Reductions/AbcFromH` | **node N1**: an `AbcEncoding` interface + hypothesis (H) ⟹ `AbcConjecture` (reduction; (H) is an un-discharged input) |
+| `heightHypothesis_trivial_false` | `Reductions/AbcFromH` | on the trivial encoding (H) is false — the interface alone is vacuous, (H) carries all weight |
 
 ## Stated only — NOT proven (recorded as `def : Prop`, assert nothing)
 

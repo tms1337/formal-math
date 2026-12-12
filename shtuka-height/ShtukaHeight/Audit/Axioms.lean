@@ -13,6 +13,7 @@ import ShtukaHeight.Engine.Semistable
 import ShtukaHeight.Negative.NoFiniteFieldHeight
 import ShtukaHeight.Conjecture.Radical
 import ShtukaHeight.Shadows.PolynomialAbc
+import ShtukaHeight.Reductions.AbcFromH
 
 -- Core/ConditionalBound
 #print axioms ShtukaHeight.height_guided_bound
@@ -58,3 +59,7 @@ import ShtukaHeight.Shadows.PolynomialAbc
 #print axioms ShtukaHeight.Shadows.polynomial_abc_maxDeg
 #print axioms ShtukaHeight.Shadows.polynomial_abc_degree_c
 #print axioms ShtukaHeight.Shadows.polynomial_abc_sat
+-- Reductions/AbcFromH (node N1: abc from H)
+#print axioms ShtukaHeight.Reductions.exp_log_bridge
+#print axioms ShtukaHeight.Reductions.abc_of_heightHypothesis
+#print axioms ShtukaHeight.Reductions.heightHypothesis_trivial_false

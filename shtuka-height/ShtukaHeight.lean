@@ -14,3 +14,5 @@ import ShtukaHeight.Conjecture.Statements
 import ShtukaHeight.Conjecture.Radical
 
 import ShtukaHeight.Shadows.PolynomialAbc
+
+import ShtukaHeight.Reductions.AbcFromH
