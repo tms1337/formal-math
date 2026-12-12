@@ -162,18 +162,107 @@
     "red_reason": "Tests/NineFactsTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "Height": {
+    "ts": 1797113512,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.ht_nonneg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.finite_ball": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.ht_div_of_coprime": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "green",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/HeightTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L1_Abstractions/Height.olean' of module ArithGraph.L1_Abstractions.Height does not exist"
   },
   "ZilberPink": {
+    "ts": 1797113521,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.norm_eq_one_of_isTorsion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.specialOnLine_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.specialOnLine_finite": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.omega_mem_specialOnLine": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.specialOnLine_finite_of_lang": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "green",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/ZilberPinkTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L3_Instances/ZilberPink.olean' of module ArithGraph.L3_Instances.ZilberPink does not exist"
   },
   "Shtuka": {
+    "ts": 1797113531,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.stripRH_of_hilbertPolya": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.graphZeta_coeff_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "green",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/ShtukaTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L1_Abstractions/Shtuka.olean' of module ArithGraph.L1_Abstractions.Shtuka does not exist"
   },
   "Skolem": {
+    "ts": 1797113541,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.skolem_order_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.fib_walks_zero_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.skolemGraph_fib": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "green",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/SkolemTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L3_Instances/Skolem.olean' of module ArithGraph.L3_Instances.Skolem does not exist"
   },

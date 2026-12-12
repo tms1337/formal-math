@@ -18,5 +18,10 @@ example : ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [Decida
 example : (graphZeta (SimpleGraph.completeGraph (Fin 3))).coeff 1 = 0 := graphZeta_coeff_one _
 -- WITNESS: the constant term of det(1 - uA) is 1
 example : (graphZeta (SimpleGraph.completeGraph (Fin 3))).coeff 0 = 1 := by
-  simp [graphZeta, Matrix.charpolyRev, Polynomial.coeff_zero_eq_eval_zero, ← Polynomial.coe_evalRingHom,
-    ← RingHom.map_det]
+  rw [graphZeta, Polynomial.coeff_zero_eq_eval_zero, Matrix.charpolyRev, ← Polynomial.coe_evalRingHom,
+    RingHom.map_det]
+  have : (RingHom.mapMatrix (Polynomial.evalRingHom (0:ℤ)))
+      (1 - (Polynomial.X : Polynomial ℤ) • ((SimpleGraph.completeGraph (Fin 3)).adjMatrix ℤ).map Polynomial.C) = 1 := by
+    ext i j
+    simp [Matrix.one_apply]; split_ifs <;> simp
+  rw [this, Matrix.det_one]
