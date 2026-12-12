@@ -1,6 +1,6 @@
 import ArithGraph.L0_Prelude.Trace
 /-! Frozen red test for node `Trace`. -/
-open ArithGraph
+open ArithGraph SimpleGraph
 
 #print axioms ArithGraph.trace_adjMatrix_pow
 

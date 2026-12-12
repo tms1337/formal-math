@@ -21,5 +21,4 @@ example : ∃ s : ℂ, 0 < s.re ∧ s ≠ 1 := ⟨2, by norm_num, by norm_num⟩
 example : riemannZeta 2 ≠ 0 := by
   rw [riemannZeta_two]
   have : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-  field_simp
-  exact pow_ne_zero 2 this
+  exact div_ne_zero (pow_ne_zero 2 this) (by norm_num)
