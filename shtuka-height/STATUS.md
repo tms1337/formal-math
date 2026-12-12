@@ -1,27 +1,42 @@
 # ShtukaHeight — honest status
 
-Bar for this project: a `theorem` is kept **only** if it is gap-free — no `sorry`,
-no added `axiom`, not vacuously true — and `#print axioms` shows exactly
-`propext, Classical.choice, Quot.sound`. Open conjectures are carried as
-`def : Prop` (they assert nothing) and are never written as `theorem`s.
+Bar: a result is listed as **PROVED** only if it is a real Lean `theorem` with
+**no `sorry`, no `axiom`, not vacuously true**, and `#print axioms` shows exactly
+`[propext, Classical.choice, Quot.sound]`. Open conjectures are recorded as
+`def : Prop` (they assert nothing and can be mistaken for nothing).
 
-| Object | Kind | Status | File | Verified |
-|---|---|---|---|---|
-| `height_guided_bound` | theorem | PROVED (rearrangement) | Core/ConditionalBound.lean | ✓ [propext, Classical.choice, Quot.sound] |
-| `height_guided_bound_sat` | theorem | PROVED (non-vacuity) | Core/ConditionalBound.lean | ✓ same three |
-| `finite_quadratic_height_vanishes` | theorem | PROVED (obstruction) | Negative/NoFiniteFieldHeight.lean | ✓ same three |
-| `no_nontrivial_witness` | theorem | PROVED (non-vacuity) | Negative/NoFiniteFieldHeight.lean | ✓ same three |
-| `AbcConjecture` | def : Prop | OPEN — stated, not asserted | Conjecture/Statements.lean | n/a |
-| `HeightHypothesis` | def : Prop | OPEN — stated, not asserted | Conjecture/Statements.lean | n/a |
+Full library builds clean (`lake build` — 2017 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
 
-Not present (would require assumptions or absent Mathlib objects, so they do NOT
-meet the bar and are deliberately omitted rather than stubbed):
-abc as a theorem, (H), the eight shadows, BSD, Bombieri–Lang, Hall, Pillai,
-HN/Bost slope inequalities, Néron–Tate height, `abc ⟺ δ-index`, `Sht(Spec ℤ)`.
+## Proved theorems (gap-free, standard three axioms, non-vacuous)
 
-REFUTED in the summary, kept refuted (not re-attempted): canonical height over
-𝔽_p (contradicted by `finite_quadratic_height_vanishes`), the ECDLP/secp256k1/
-BN254 claims, the "flow P1..P4 reduces M" picture.
+| Theorem | Module | What it says |
+|---|---|---|
+| `height_guided_bound` | `Core/ConditionalBound` | Silverman rearrangement: `ĥ(Q)=m²ĥ(P)`, `ĥ(Q)≤(1+ε)N+C`, `0<ĥ(P)` ⟹ `m² ≤ ((1+ε)N+C)/ĥ(P)` |
+| `height_guided_bound_sat` | `Core/ConditionalBound` | non-vacuity witness |
+| `finite_quadratic_height_vanishes` | `Negative/NoFiniteFieldHeight` | a quadratic height on a finite group is identically 0 |
+| `no_nontrivial_witness` | `Negative/NoFiniteFieldHeight` | the obstruction instantiated (kills naive canonical-height-over-𝔽ₚ / ECDLP route) |
+| `QuadraticHeight.map_zero` | `Core/QuadraticHeight` | `h 0 = 0` |
+| `QuadraticHeight.map_neg` | `Core/QuadraticHeight` | `h (-g) = h g` (needs `map_zsmul`; **not** derivable from the ℕ-law alone) |
+| `QuadraticHeight.vanishes_of_finite` | `Core/QuadraticHeight` | finite ⟹ identically 0 |
+| `delta_eq`, `log_c_decomp` | `Core/Delta` | `δ(c,rad) = log c − log rad`; decomposition of `log c` |
+| `abc_iff_delta` | `Core/Delta` | `c ≤ exp(C)·rad^(1+ε) ⟺ δ ≤ ε·log rad + C` — a **log-transform identity**, not a proof of abc |
+| `abc_iff_delta_sat` | `Core/Delta` | non-vacuity witness |
+| `slope_le_max`, `min_le_slope` | `Engine/Slope` | mediant/slope inequality: weighted slope lies between per-piece bounds (elementary core of HN slope) |
+| `slope_le_max_sat`, `min_le_slope_sat`, `slope_mem_Icc` | `Engine/Slope` | witnesses + `slope ∈ Icc(min,max)` |
+| `rad_dvd`, `rad_pos`, `rad_ne_zero`, `rad_le_self`, `rad_mul_coprime` | `Conjecture/Radical` | basic facts about `rad n = ∏ primeFactors` |
 
-Build: `cd shtuka-height && lake exe cache get && lake build`. Audit:
-`lake build ShtukaHeight.Audit.Axioms` (prints the axiom list per theorem).
+## Stated only — NOT proven (recorded as `def : Prop`, assert nothing)
+
+| Object | Module | Status |
+|---|---|---|
+| `AbcConjecture` | `Conjecture/Statements` | OPEN |
+| `HeightHypothesis` (the shtuka hypothesis H) | `Conjecture/Statements` | OPEN |
+| eight shadows, BSD, Bombieri–Lang, Hall, Pillai | — | not formalized; each is conditional on H — deliberately omitted (a conditional theorem carries an assumption, which fails the bar) |
+
+## Honest caveats surfaced during the build
+- `abc_iff_delta` is a definitional log-transform, not progress on abc. It uses `1 ≤ rad` (slightly stronger than the `0 < rad` strictly needed).
+- `Engine/Slope` is the *elementary* mediant inequality, not the full Harder–Narasimhan slope theorem over a category of bundles.
+- `QuadraticHeight` carries an explicit `map_zsmul` field because `map_neg` is provably **not** a consequence of the ℕ-scaling law (counterexample on ℤ).
+
+## What is deliberately absent
+No classical result that would require objects missing from Mathlib (absolute shtukas, Arakelov RR on Spec ℤ, Bost's archimedean bound) is stubbed. Omitted, not faked.

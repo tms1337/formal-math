@@ -5,9 +5,36 @@ depends on.  A genuine, gap-free proof shows exactly:
 Anything more (e.g. `sorryAx`) means the result is NOT closed.
 -/
 import ShtukaHeight.Core.ConditionalBound
+import ShtukaHeight.Core.QuadraticHeight
+import ShtukaHeight.Core.Delta
+import ShtukaHeight.Engine.Slope
 import ShtukaHeight.Negative.NoFiniteFieldHeight
+import ShtukaHeight.Conjecture.Radical
 
+-- Core/ConditionalBound
 #print axioms ShtukaHeight.height_guided_bound
 #print axioms ShtukaHeight.height_guided_bound_sat
+-- Negative/NoFiniteFieldHeight
 #print axioms ShtukaHeight.finite_quadratic_height_vanishes
 #print axioms ShtukaHeight.no_nontrivial_witness
+-- Core/QuadraticHeight
+#print axioms ShtukaHeight.QuadraticHeight.map_zero
+#print axioms ShtukaHeight.QuadraticHeight.map_neg
+#print axioms ShtukaHeight.QuadraticHeight.vanishes_of_finite
+-- Core/Delta
+#print axioms ShtukaHeight.delta_eq
+#print axioms ShtukaHeight.log_c_decomp
+#print axioms ShtukaHeight.abc_iff_delta
+#print axioms ShtukaHeight.abc_iff_delta_sat
+-- Engine/Slope
+#print axioms ShtukaHeight.Engine.slope_le_max
+#print axioms ShtukaHeight.Engine.min_le_slope
+#print axioms ShtukaHeight.Engine.slope_le_max_sat
+#print axioms ShtukaHeight.Engine.min_le_slope_sat
+#print axioms ShtukaHeight.Engine.slope_mem_Icc
+-- Conjecture/Radical (proved facts about the radical)
+#print axioms ShtukaHeight.Conjecture.rad_dvd
+#print axioms ShtukaHeight.Conjecture.rad_pos
+#print axioms ShtukaHeight.Conjecture.rad_ne_zero
+#print axioms ShtukaHeight.Conjecture.rad_le_self
+#print axioms ShtukaHeight.Conjecture.rad_mul_coprime
