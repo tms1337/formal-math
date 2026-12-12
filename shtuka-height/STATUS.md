@@ -7,10 +7,10 @@ no added `axiom`, not vacuously true — and `#print axioms` shows exactly
 
 | Object | Kind | Status | File | Verified |
 |---|---|---|---|---|
-| `height_guided_bound` | theorem | PROVED (rearrangement) | Core/ConditionalBound.lean | axioms: pending build |
-| `height_guided_bound_sat` | theorem | PROVED (non-vacuity) | Core/ConditionalBound.lean | pending build |
-| `finite_quadratic_height_vanishes` | theorem | PROVED (obstruction) | Negative/NoFiniteFieldHeight.lean | pending build |
-| `no_nontrivial_witness` | theorem | PROVED (non-vacuity) | Negative/NoFiniteFieldHeight.lean | pending build |
+| `height_guided_bound` | theorem | PROVED (rearrangement) | Core/ConditionalBound.lean | ✓ [propext, Classical.choice, Quot.sound] |
+| `height_guided_bound_sat` | theorem | PROVED (non-vacuity) | Core/ConditionalBound.lean | ✓ same three |
+| `finite_quadratic_height_vanishes` | theorem | PROVED (obstruction) | Negative/NoFiniteFieldHeight.lean | ✓ same three |
+| `no_nontrivial_witness` | theorem | PROVED (non-vacuity) | Negative/NoFiniteFieldHeight.lean | ✓ same three |
 | `AbcConjecture` | def : Prop | OPEN — stated, not asserted | Conjecture/Statements.lean | n/a |
 | `HeightHypothesis` | def : Prop | OPEN — stated, not asserted | Conjecture/Statements.lean | n/a |
 

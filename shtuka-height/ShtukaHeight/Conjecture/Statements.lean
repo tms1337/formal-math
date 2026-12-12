@@ -1,9 +1,9 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0.
 -/
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Open statements, recorded as propositions (NOT proved)

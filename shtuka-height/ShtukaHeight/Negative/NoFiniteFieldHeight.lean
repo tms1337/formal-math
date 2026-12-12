@@ -3,6 +3,7 @@ Copyright (c) 2026. Released under Apache 2.0.
 -/
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Data.Real.Basic
+import Mathlib.Data.ZMod.Basic
 
 /-!
 # No nontrivial quadratic height on a finite group
@@ -35,8 +36,8 @@ theorem finite_quadratic_height_vanishes
     have hq := hquad (addOrderOf g) g
     rwa [hk, h0] at hq
   have hksq : (0 : ℝ) < (addOrderOf g : ℝ) ^ 2 := by
-    have : (0 : ℝ) < (addOrderOf g : ℝ) := by exact_mod_cast hpos
-    positivity
+    have hpr : (0 : ℝ) < (addOrderOf g : ℝ) := by exact_mod_cast hpos
+    exact pow_pos hpr 2
   rcases mul_eq_zero.mp key.symm with hk0 | hhg
   · exact absurd hk0 hksq.ne'
   · exact hhg
@@ -47,6 +48,6 @@ constraint, not vacuous. -/
 theorem no_nontrivial_witness :
     ∃ (G : Type) (_ : AddGroup G) (_ : Finite G) (h : G → ℝ),
       (∀ (n : ℕ) (g : G), h (n • g) = (n : ℝ) ^ 2 * h g) :=
-  ⟨PUnit, inferInstance, inferInstance, fun _ => 0, by intro n g; simp⟩
+  ⟨ZMod 1, inferInstance, inferInstance, fun _ => 0, by intro n g; simp⟩
 
 end ShtukaHeight
