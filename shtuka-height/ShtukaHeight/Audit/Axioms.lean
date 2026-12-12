@@ -23,6 +23,7 @@ import ShtukaHeight.Shadows.PowerfulSplit
 import ShtukaHeight.Shadows.AbcBoundary
 import ShtukaHeight.Shadows.QualityBank
 import ShtukaHeight.Shadows.AbcCounting
+import ShtukaHeight.Reductions.IntegerAdelic
 
 -- Core/ConditionalBound
 #print axioms ShtukaHeight.height_guided_bound
@@ -121,3 +122,9 @@ import ShtukaHeight.Shadows.AbcCounting
 -- Shadows/AbcCounting (idea 2: counting form)
 #print axioms ShtukaHeight.Shadows.abc_iff_finiteExceptions
 #print axioms ShtukaHeight.Shadows.exceptions_nonempty
+-- Reductions/IntegerAdelic (idea 5: genuine integer product formula)
+#print axioms ShtukaHeight.Reductions.log_eq_sum_factorization
+#print axioms ShtukaHeight.Reductions.integerAdelic_pos
+#print axioms ShtukaHeight.Reductions.integerAdelic_neg
+#print axioms ShtukaHeight.Reductions.integerAdelic_nonvacuous
+#print axioms ShtukaHeight.Reductions.abc_iff_integerAdelic

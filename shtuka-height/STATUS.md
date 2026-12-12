@@ -10,7 +10,7 @@ no skips. The full conjecture is OPEN and is *not* claimed here. What is proved
 is either (a) unconditional sub-family results, or (b) conditional reductions
 with every hypothesis explicit. Nothing conditional is dressed up as abc.
 
-Full library builds clean (`lake build` — 8727 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
+Full library builds clean (`lake build` — 8728 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
 
 ## Proved theorems (gap-free, standard three axioms, non-vacuous)
 
@@ -71,6 +71,10 @@ Full library builds clean (`lake build` — 8727 jobs). Audit: `ShtukaHeight/Aud
 | `logc_le_of_productFormula` | `Reductions/ProductFormula` | abstract Vojta chain: `harch`, `pos=neg`, `hfin` ⟹ `log c ≤ (1+ε)log rad + C` |
 | `AdelicData.pos_eq_neg` | `Reductions/ProductFormulaObject` | the bridge `pos = neg` **derived** from the product formula `∑ val = 0` (no longer assumed) |
 | `logc_le_of_adelic`, `exAdelic_nonvacuous` | `Reductions/ProductFormulaObject` | height bound from one global section; non-vacuous witness `pos=neg=1≠0` |
+| `log_eq_sum_factorization` | `Reductions/IntegerAdelic` | unique factorization, logged: `log n = Σ v_p(n)·log p` |
+| `integerAdelic`, `integerAdelic_pos/neg` | `Reductions/IntegerAdelic` | **idea 5**: the genuine integer section of `n` (places ∞ and `p ∣ n`) as `AdelicData`; product formula PROVED; `pos = neg = log n` |
+| `integerAdelic_nonvacuous` | `Reductions/IntegerAdelic` | witness `n = 12`: `pos = neg = log 12 ≠ 0` |
+| `abc_iff_integerAdelic` | `Reductions/IntegerAdelic` | **abc ⟺ non-archimedean bound for the genuine section at `c`** — archimedean input now holds with equality |
 | `abc_of_productFormulaRoute` | `Reductions/HeightPipeline` | `ProductFormulaRoute` ⟹ abc |
 | `productFormulaRoute_of_heightHypothesis` | `Reductions/HeightPipeline` | encoding + (H) ⟹ `ProductFormulaRoute` |
 | `abc_of_heightHypothesis_viaPF` | `Reductions/HeightPipeline` | **capstone**: (H) ⟹ abc, routed through `AdelicData` |
@@ -99,6 +103,9 @@ Full library builds clean (`lake build` — 8727 jobs). Audit: `ShtukaHeight/Aud
   `c/rad c` is *unbounded* over all triples, so this is a genuine slice, not abc.
 - The three `AbcConsequences` shadows are **conditional on abc** (hence on (H)) —
   they assume abc and do not advance it.
+- `abc_iff_integerAdelic` removes every modeling assumption from the Vojta
+  chain: the product formula is proved and the archimedean side is exact.
+  What is left is precisely the non-archimedean bound, i.e. abc itself.
 - The (H) ⟹ abc pipeline is a **reduction**: (H) / `ProductFormulaRoute` ride as
   explicit un-discharged inputs. Proving (H) is at least as hard as proving abc.
 - `abc_iff_delta`, `abc_iff_powerfulSplit`, `abc_iff_localExcess` and
