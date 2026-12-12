@@ -230,6 +230,46 @@
         "ArithGraph.vojtaP1_iff_abcGraph"
       ],
       "red_test": "Vojta on P^1 minus {0,1,oo}: ht(a/c) <= (1+eps) support(abc) + C is exactly graph abc"
+    },
+    {
+      "name": "DictionaryFive",
+      "path": "ArithGraph/L6_Top/DictionaryFive.lean",
+      "layer": "L6",
+      "wave": 5,
+      "imports": [
+        "Mordell",
+        "Vojta",
+        "ZilberPink",
+        "Shtuka",
+        "Skolem"
+      ],
+      "owner": "main",
+      "kind": "theorem",
+      "decls": [
+        "ArithGraph.dictionary_five"
+      ],
+      "red_test": "conjunction of the bridges for the five added facts"
+    },
+    {
+      "name": "AllNine",
+      "path": "ArithGraph/L6_Top/AllNine.lean",
+      "layer": "L6",
+      "wave": 5,
+      "imports": [
+        "Mordell",
+        "Vojta",
+        "ZilberPink",
+        "Shtuka",
+        "Skolem",
+        "NineFacts"
+      ],
+      "owner": "main",
+      "kind": "theorem",
+      "open": true,
+      "decls": [
+        "ArithGraph.allNine_encoded"
+      ],
+      "red_test": "OPEN: every encoded statement as one Prop; statement only"
     }
   ]
 }

@@ -273,5 +273,13 @@
   "Vojta": {
     "red": true,
     "red_reason": "Tests/VojtaTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L4_Routes/Vojta.olean' of module ArithGraph.L4_Routes.Vojta does not exist"
+  },
+  "DictionaryFive": {
+    "red": true,
+    "red_reason": "Tests/DictionaryFiveTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L6_Top/DictionaryFive.olean' of module ArithGraph.L6_Top.DictionaryFive does not exist"
+  },
+  "AllNine": {
+    "red": true,
+    "red_reason": "Tests/AllNineTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L6_Top/AllNine.olean' of module ArithGraph.L6_Top.AllNine does not exist"
   }
 }
