@@ -1,0 +1,7 @@
+# Allowed axioms for the ShtukaHeight tdp gate.
+# A node is c2-green only if #print axioms lists a subset of these
+# (plus any node-local extra_axioms). Anything else (esp. sorryAx) is RED,
+# unless the node is an explicit OPEN row.
+propext
+Classical.choice
+Quot.sound

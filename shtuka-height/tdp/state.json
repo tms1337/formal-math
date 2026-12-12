@@ -1,0 +1,17 @@
+{
+  "ProductFormula": {
+    "ts": 1797075400,
+    "c1": "green",
+    "axioms": {
+      "ShtukaHeight.Reductions.logc_le_of_productFormula": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "green",
+    "c3": "green",
+    "red": true,
+    "red_reason": "Tests/ProductFormulaTest.lean:12:0: error: object file '/home/user/formal-math/shtuka-height/.lake/build/lib/lean/ShtukaHeight/Reductions/ProductFormula.olean' of module ShtukaHeight.Reductions.ProductFormula does not exist"
+  }
+}
