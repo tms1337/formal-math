@@ -5,59 +5,77 @@ Bar: a result is listed as **PROVED** only if it is a real Lean `theorem` with
 `[propext, Classical.choice, Quot.sound]`. Open conjectures are recorded as
 `def : Prop` (they assert nothing and can be mistaken for nothing).
 
-Full library builds clean (`lake build` — 2017 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
+**Goal (unchanged):** a genuine, gap-free proof of integer abc — no assumptions,
+no skips. The full conjecture is OPEN and is *not* claimed here. What is proved
+is either (a) unconditional sub-family results, or (b) conditional reductions
+with every hypothesis explicit. Nothing conditional is dressed up as abc.
+
+Full library builds clean (`lake build` — 8723 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
 
 ## Proved theorems (gap-free, standard three axioms, non-vacuous)
 
+### Core / Engine / Negative (support)
 | Theorem | Module | What it says |
 |---|---|---|
-| `height_guided_bound` | `Core/ConditionalBound` | Silverman rearrangement: `ĥ(Q)=m²ĥ(P)`, `ĥ(Q)≤(1+ε)N+C`, `0<ĥ(P)` ⟹ `m² ≤ ((1+ε)N+C)/ĥ(P)` |
-| `height_guided_bound_sat` | `Core/ConditionalBound` | non-vacuity witness |
-| `finite_quadratic_height_vanishes` | `Negative/NoFiniteFieldHeight` | a quadratic height on a finite group is identically 0 |
-| `no_nontrivial_witness` | `Negative/NoFiniteFieldHeight` | the obstruction instantiated (kills naive canonical-height-over-𝔽ₚ / ECDLP route) |
-| `QuadraticHeight.map_zero` | `Core/QuadraticHeight` | `h 0 = 0` |
-| `QuadraticHeight.map_neg` | `Core/QuadraticHeight` | `h (-g) = h g` (needs `map_zsmul`; **not** derivable from the ℕ-law alone) |
-| `QuadraticHeight.vanishes_of_finite` | `Core/QuadraticHeight` | finite ⟹ identically 0 |
-| `delta_eq`, `log_c_decomp` | `Core/Delta` | `δ(c,rad) = log c − log rad`; decomposition of `log c` |
-| `abc_iff_delta` | `Core/Delta` | `c ≤ exp(C)·rad^(1+ε) ⟺ δ ≤ ε·log rad + C` — a **log-transform identity**, not a proof of abc |
-| `abc_iff_delta_sat` | `Core/Delta` | non-vacuity witness |
-| `slope_le_max`, `min_le_slope` | `Engine/Slope` | mediant/slope inequality: weighted slope lies between per-piece bounds (elementary core of HN slope) |
-| `slope_le_max_sat`, `min_le_slope_sat`, `slope_mem_Icc` | `Engine/Slope` | witnesses + `slope ∈ Icc(min,max)` |
+| `height_guided_bound` (+`_sat`) | `Core/ConditionalBound` | Silverman rearrangement `m² ≤ ((1+ε)N+C)/ĥ(P)` |
+| `finite_quadratic_height_vanishes`, `no_nontrivial_witness` | `Negative/NoFiniteFieldHeight` | a quadratic height on a finite group is 0 (kills naive canonical-height-over-𝔽ₚ route) |
+| `QuadraticHeight.map_zero/map_neg/vanishes_of_finite` | `Core/QuadraticHeight` | quadratic-height basics; `map_neg` needs `map_zsmul` |
+| `delta_eq`, `log_c_decomp`, `abc_iff_delta` (+`_sat`) | `Core/Delta` | `δ = log c − log rad`; `abc ⟺ δ ≤ ε·log rad + C` (log-transform, not progress) |
+| `slope_le_max`, `min_le_slope`, `slope_mem_Icc` (+sats) | `Engine/Slope` | elementary mediant/slope inequality |
+| `mediant_lower/upper/mem_Icc`, `slope_mem_Icc_subComplement`, `subSlope_le_iff_le_complementSlope`, `subComplement_sat` | `Engine/HNPolygon` | mediant + HN-duality on finite weighted configs |
+| `Semistable` + `subSlope_carrier`, `semistable_of_constant_slope`, `semistable_iff_quotient`, `exSemistable_semistable`, `exConfig_not_semistable` | `Engine/Semistable` | semistability layer; satisfiable and refutable |
 | `rad_dvd`, `rad_pos`, `rad_ne_zero`, `rad_le_self`, `rad_mul_coprime` | `Conjecture/Radical` | basic facts about `rad n = ∏ primeFactors` |
-| `mediant_lower`, `mediant_upper`, `mediant_mem_Icc` | `Engine/HNPolygon` | two-term mediant: `(a+b)/(p+q)` lies between `a/p` and `b/q` |
-| `WeightedConfig` + `totalRank_pos`, `subRank_pos` | `Engine/HNPolygon` | finite weighted config (rank>0, degree); positivity of ranks |
-| `slope_mem_Icc_subComplement` | `Engine/HNPolygon` | total slope is the mediant of a sub-family's slope and its complement's (core HN mediant identity) |
-| `subSlope_le_iff_le_complementSlope` | `Engine/HNPolygon` | a sub is non-destabilizing ⟺ its complementary quotient is (HN duality) |
-| `subComplement_sat` | `Engine/HNPolygon` | non-vacuity witness (`Fin 2`, sub `{0}`, complement `{1}`) |
-| `Semistable` (def) + `subSlope_carrier` | `Engine/Semistable` | semistable = no sub-family beats the total slope |
-| `semistable_of_constant_slope` | `Engine/Semistable` | if degree = μ·rank on every piece, the config is semistable |
-| `semistable_iff_quotient` | `Engine/Semistable` | semistable ⟺ every proper quotient has slope ≥ total (duality form) |
-| `exSemistable_semistable`, `exConfig_not_semistable` | `Engine/Semistable` | the predicate is satisfiable AND refutable (non-trivial both ways) |
-| `polynomial_abc_maxDeg` | `Shadows/PolynomialAbc` | function-field abc: each of deg a, b, c < deg rad(abc) (not all derivs zero) |
-| `polynomial_abc_degree_c` | `Shadows/PolynomialAbc` | **shadow 1 (function-field abc), unconditional**: deg c < deg rad(abc) |
-| `polynomial_abc_sat` | `Shadows/PolynomialAbc` | hypotheses satisfiable over ℚ[X] (a=X, b=1, c=-(X+1)) |
-| `exp_log_bridge` | `Reductions/AbcFromH` | a log-linear bound exponentiates to `x ≤ e^C·r^(1+ε)` |
-| `abc_of_heightHypothesis` | `Reductions/AbcFromH` | **node N1**: an `AbcEncoding` interface + hypothesis (H) ⟹ `AbcConjecture` (reduction; (H) is an un-discharged input) |
-| `heightHypothesis_trivial_false` | `Reductions/AbcFromH` | on the trivial encoding (H) is false — the interface alone is vacuous, (H) carries all weight |
-| `rad_dvd_rad_of_dvd`, `rad_c_dvd_rad_abc` | `Shadows/AbcSquarefree` | radical is monotone; every prime of c divides abc, so rad c ∣ rad(abc) |
-| `abc_defect` | `Shadows/AbcSquarefree` | **all triples**: c ≤ (c / rad c)·rad(abc) — the abc defect is the powerful part of c |
-| `abc_squarefree` | `Shadows/AbcSquarefree` | **unconditional abc on squarefree family**: c squarefree ⟹ c ≤ rad(abc) (sharp, C=1 ε=0) |
-| `abc_squarefree_sat` | `Shadows/AbcSquarefree` | non-vacuity: 1+1=2, 2 ≤ rad(2) |
+
+### Unconditional abc content (no hypothesis)
+| Theorem | Module | What it says |
+|---|---|---|
+| `polynomial_abc_maxDeg`, `polynomial_abc_degree_c` (+`_sat`) | `Shadows/PolynomialAbc` | **shadow 1 — function-field abc** (deg c < deg rad(abc)); core is Mathlib's Mason–Stothers |
+| `rad_dvd_rad_of_dvd`, `rad_c_dvd_rad_abc` | `Shadows/AbcSquarefree` | radical monotone; `rad c ∣ rad(abc)` |
+| `abc_defect` | `Shadows/AbcSquarefree` | **all triples**: `c ≤ (c / rad c)·rad(abc)` — defect = powerful part of `c` |
+| `abc_squarefree` (+`_sat`) | `Shadows/AbcSquarefree` | **c squarefree ⟹ c ≤ rad(abc)** (sharp, K=1) |
+| `abc_boundedPowerful` (+`_sat`) | `Shadows/AbcSquarefree` | **node ①**: `c / rad c ≤ K ⟹ c ≤ K·rad(abc)` — K-uniform, extends squarefree (K=1) |
+
+### Conditional reduction (H) ⟹ abc — pipeline, (H) un-discharged
+| Theorem | Module | What it says |
+|---|---|---|
+| `exp_log_bridge` | `Reductions/AbcFromH` | log-linear bound ⟹ `x ≤ e^C·r^(1+ε)` |
+| `abc_of_heightHypothesis` | `Reductions/AbcFromH` | **N1**: `AbcEncoding` + (H) ⟹ abc |
+| `heightHypothesis_trivial_false` | `Reductions/AbcFromH` | trivial encoding makes (H) false — (H) carries all weight |
+| `logc_le_of_productFormula` | `Reductions/ProductFormula` | abstract Vojta chain: `harch`, `pos=neg`, `hfin` ⟹ `log c ≤ (1+ε)log rad + C` |
+| `AdelicData.pos_eq_neg` | `Reductions/ProductFormulaObject` | the bridge `pos = neg` **derived** from the product formula `∑ val = 0` (no longer assumed) |
+| `logc_le_of_adelic`, `exAdelic_nonvacuous` | `Reductions/ProductFormulaObject` | height bound from one global section; non-vacuous witness `pos=neg=1≠0` |
+| `abc_of_productFormulaRoute` | `Reductions/HeightPipeline` | `ProductFormulaRoute` ⟹ abc |
+| `productFormulaRoute_of_heightHypothesis` | `Reductions/HeightPipeline` | encoding + (H) ⟹ `ProductFormulaRoute` |
+| `abc_of_heightHypothesis_viaPF` | `Reductions/HeightPipeline` | **capstone**: (H) ⟹ abc, routed through `AdelicData` |
+
+### Conditional shadows of abc — consequences that ASSUME abc
+| Theorem | Module | What it says |
+|---|---|---|
+| `abc_pow_bound` | `Shadows/AbcConsequences` | shared core: abc ⟹ `c ≤ C·rad^(n+1)` |
+| `abc_radical_sq` / `abc_radical_cube` | `Shadows/AbcConsequences` | C1/C2: abc ⟹ `c ≤ C·rad²` / `c ≤ C·rad³` |
+| `abc_triple_product` | `Shadows/AbcConsequences` | C3: abc ⟹ `a·b·c ≤ C·rad⁶` |
 
 ## Stated only — NOT proven (recorded as `def : Prop`, assert nothing)
 
 | Object | Module | Status |
 |---|---|---|
 | `AbcConjecture` | `Conjecture/Statements` | OPEN |
-| `HeightHypothesis` (the shtuka hypothesis H) | `Conjecture/Statements` | OPEN |
-| integer abc, ERH, Mordell, BSD, Bombieri–Lang, Hall, Pillai | — | conditional on open H — deliberately omitted (a conditional theorem carries an assumption, which fails the bar) |
-| **function-field abc (shadow 1)** | `Shadows/PolynomialAbc` | **PROVED unconditionally** — the one shadow whose analytic core (Mason–Stothers) is already a Mathlib theorem |
+| `HeightHypothesis` (the shtuka hypothesis H) | `Conjecture/Statements` | OPEN — abc-strength |
+| `ProductFormulaRoute` | `Reductions/HeightPipeline` | OPEN — *weaker* than (H) (only the triples are constrained), yet still ⟹ abc |
+| ERH, Mordell, BSD, Bombieri–Lang, Hall, Pillai | — | would-be shadows of (H); conditional, deliberately not stubbed |
 
-## Honest caveats surfaced during the build
-- `abc_iff_delta` is a definitional log-transform, not progress on abc. It uses `1 ≤ rad` (slightly stronger than the `0 < rad` strictly needed).
-- `Engine/Slope` is the *elementary* mediant inequality, not the full Harder–Narasimhan slope theorem over a category of bundles.
-- `QuadraticHeight` carries an explicit `map_zsmul` field because `map_neg` is provably **not** a consequence of the ℕ-scaling law (counterexample on ℤ).
-- `Engine/HNPolygon` is the *mediant/duality* layer on finite configs — it is the exact arithmetic of HN slopes, but not yet the HN **filtration** (existence/uniqueness of the canonical destabilizing sub), which needs an order/well-foundedness argument over sub-families.
+## Honest caveats
+- **Full abc is OPEN and not proved here.** The unconditional lane reaches only
+  sub-families: `abc_boundedPowerful` is K-uniform, and the powerful part
+  `c/rad c` is *unbounded* over all triples, so this is a genuine slice, not abc.
+- The three `AbcConsequences` shadows are **conditional on abc** (hence on (H)) —
+  they assume abc and do not advance it.
+- The (H) ⟹ abc pipeline is a **reduction**: (H) / `ProductFormulaRoute` ride as
+  explicit un-discharged inputs. Proving (H) is at least as hard as proving abc.
+- `abc_iff_delta` is a definitional log-transform, not progress on abc.
+- `Engine/*` is the elementary mediant/duality layer, not the full HN filtration.
 
 ## What is deliberately absent
-No classical result that would require objects missing from Mathlib (absolute shtukas, Arakelov RR on Spec ℤ, Bost's archimedean bound) is stubbed. Omitted, not faked.
+No classical result requiring objects missing from Mathlib (absolute shtukas,
+Arakelov RR on Spec ℤ, Bost's archimedean bound, Vojta's inequality) is stubbed.
+Omitted, not faked. `STATUS.md` is kept in sync with every change.
