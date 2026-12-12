@@ -65,6 +65,29 @@ theorem abc_squarefree {a b c : ℕ} (ha : 0 < a) (hb : 0 < b) (hsum : a + b = c
     Nat.le_of_dvd (rad_pos _) (rad_c_dvd_rad_abc ha hb hsum)
   rwa [hradc] at hle
 
+/-- **Node ① — bounded powerful part (unconditional).**  If the powerful part
+`c / rad c` is at most `K`, then `c ≤ K · rad(abc)`.  A `K`-uniform unconditional
+abc bound that strictly extends the squarefree case (which is `K = 1`): for every
+fixed `K` it covers an infinite family of triples, and it isolates the powerful
+part of `c` as the sole obstruction.  Immediate from `abc_defect`. -/
+theorem abc_boundedPowerful {a b c K : ℕ} (ha : 0 < a) (hb : 0 < b) (hsum : a + b = c)
+    (hK : c / rad c ≤ K) : c ≤ K * rad (a * b * c) :=
+  calc c ≤ c / rad c * rad (a * b * c) := abc_defect ha hb hsum
+    _ ≤ K * rad (a * b * c) := Nat.mul_le_mul hK (le_refl _)
+
+/-- Non-vacuity genuinely beyond squarefree: `1 + 8 = 9`, with `c = 9 = 3²` NOT
+squarefree (powerful part `9 / rad 9 = 3`); with `K = 9` the bound holds. -/
+theorem abc_boundedPowerful_sat :
+    ∃ a b c K : ℕ, 0 < a ∧ 0 < b ∧ a + b = c ∧ Nat.Coprime a b ∧
+      ¬ Squarefree c ∧ c / rad c ≤ K ∧ c ≤ K * rad (a * b * c) := by
+  refine ⟨1, 8, 9, 9, one_pos, by norm_num, rfl, Nat.coprime_one_left 8, ?_,
+    Nat.div_le_self _ _,
+    abc_boundedPowerful one_pos (by norm_num) rfl (Nat.div_le_self _ _)⟩
+  intro h
+  have h9 : IsUnit (3 : ℕ) := h 3 (by norm_num)
+  rw [Nat.isUnit_iff] at h9
+  norm_num at h9
+
 /-- Non-vacuity: `1 + 1 = 2`, `c = 2` is squarefree, and `2 ≤ rad(2) = 2`. -/
 theorem abc_squarefree_sat :
     ∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ a + b = c ∧ Nat.Coprime a b ∧ Squarefree c ∧
@@ -79,3 +102,5 @@ end ShtukaHeight.Shadows
 #print axioms ShtukaHeight.Shadows.abc_defect
 #print axioms ShtukaHeight.Shadows.abc_squarefree
 #print axioms ShtukaHeight.Shadows.abc_squarefree_sat
+#print axioms ShtukaHeight.Shadows.abc_boundedPowerful
+#print axioms ShtukaHeight.Shadows.abc_boundedPowerful_sat

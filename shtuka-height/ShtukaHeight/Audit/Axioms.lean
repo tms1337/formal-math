@@ -84,6 +84,9 @@ import ShtukaHeight.Shadows.AbcConsequences
 #print axioms ShtukaHeight.Shadows.abc_defect
 #print axioms ShtukaHeight.Shadows.abc_squarefree
 #print axioms ShtukaHeight.Shadows.abc_squarefree_sat
+-- Shadows/AbcSquarefree (node 1: bounded powerful part)
+#print axioms ShtukaHeight.Shadows.abc_boundedPowerful
+#print axioms ShtukaHeight.Shadows.abc_boundedPowerful_sat
 -- Shadows/AbcConsequences (easy conditional shadows of abc)
 #print axioms ShtukaHeight.Shadows.abc_pow_bound
 #print axioms ShtukaHeight.Shadows.abc_radical_sq
