@@ -19,6 +19,8 @@ import ShtukaHeight.Reductions.ProductFormulaObject
 import ShtukaHeight.Reductions.HeightPipeline
 import ShtukaHeight.Shadows.AbcSquarefree
 import ShtukaHeight.Shadows.AbcConsequences
+import ShtukaHeight.Shadows.PowerfulSplit
+import ShtukaHeight.Shadows.AbcBoundary
 
 -- Core/ConditionalBound
 #print axioms ShtukaHeight.height_guided_bound
@@ -92,3 +94,18 @@ import ShtukaHeight.Shadows.AbcConsequences
 #print axioms ShtukaHeight.Shadows.abc_radical_sq
 #print axioms ShtukaHeight.Shadows.abc_radical_cube
 #print axioms ShtukaHeight.Shadows.abc_triple_product
+-- Shadows/PowerfulSplit (ideas 1 + 10: corrected obstruction, local excess)
+#print axioms ShtukaHeight.Shadows.rad_abc_split
+#print axioms ShtukaHeight.Shadows.abc_triple_iff_split
+#print axioms ShtukaHeight.Shadows.abc_iff_powerfulSplit
+#print axioms ShtukaHeight.Shadows.powerfulSplit_sat
+#print axioms ShtukaHeight.Shadows.powerful_eq_prod
+#print axioms ShtukaHeight.Shadows.log_powerful_eq_excess
+#print axioms ShtukaHeight.Shadows.excess_nine
+#print axioms ShtukaHeight.Shadows.abc_iff_localExcess
+-- Shadows/AbcBoundary (ideas 3 + 6 + 8: where constant bounds die)
+#print axioms ShtukaHeight.Shadows.three_pow_two_pow
+#print axioms ShtukaHeight.Shadows.boundary_family
+#print axioms ShtukaHeight.Shadows.no_constant_abc
+#print axioms ShtukaHeight.Shadows.powerful_unbounded
+#print axioms ShtukaHeight.Shadows.naive_powerful_bound_false

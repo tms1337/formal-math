@@ -10,7 +10,7 @@ no skips. The full conjecture is OPEN and is *not* claimed here. What is proved
 is either (a) unconditional sub-family results, or (b) conditional reductions
 with every hypothesis explicit. Nothing conditional is dressed up as abc.
 
-Full library builds clean (`lake build` — 8723 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
+Full library builds clean (`lake build` — 8725 jobs). Audit: `ShtukaHeight/Audit/Axioms.lean`.
 
 ## Proved theorems (gap-free, standard three axioms, non-vacuous)
 
@@ -34,6 +34,24 @@ Full library builds clean (`lake build` — 8723 jobs). Audit: `ShtukaHeight/Aud
 | `abc_defect` | `Shadows/AbcSquarefree` | **all triples**: `c ≤ (c / rad c)·rad(abc)` — defect = powerful part of `c` |
 | `abc_squarefree` (+`_sat`) | `Shadows/AbcSquarefree` | **c squarefree ⟹ c ≤ rad(abc)** (sharp, K=1) |
 | `abc_boundedPowerful` (+`_sat`) | `Shadows/AbcSquarefree` | **node ①**: `c / rad c ≤ K ⟹ c ≤ K·rad(abc)` — K-uniform, extends squarefree (K=1) |
+
+### Exact reformulations of abc (ideas 1 + 10) — isolate the open content, do not reduce it
+| Theorem | Module | What it says |
+|---|---|---|
+| `rad_abc_split` | `Shadows/PowerfulSplit` | coprime `a+b=c` ⟹ `rad(abc) = rad a · rad b · rad c` |
+| `abc_triple_iff_split` | `Shadows/PowerfulSplit` | per triple, same `C`: `c ≤ C·rad(abc)^(1+ε)` ⟺ `P(c) ≤ C·rad a·rad b·rad(abc)^ε` |
+| `abc_iff_powerfulSplit` | `Shadows/PowerfulSplit` | **abc ⟺ `PowerfulSplitBound`** (corrected powerful-part obstruction) |
+| `powerful_eq_prod`, `log_powerful_eq_excess` | `Shadows/PowerfulSplit` | `P(c) = ∏ p^(v_p(c)−1)`, so `log P(c) = Σ (v_p(c)−1)·log p` |
+| `abc_iff_localExcess` | `Shadows/PowerfulSplit` | **abc ⟺ `LocalExcessBound`**: `excess c ≤ log rad a + log rad b + ε·log rad(abc) + C` |
+| `powerfulSplit_sat`, `excess_nine` | `Shadows/PowerfulSplit` | non-vacuity on `1+8=9`: `P(9)=3`, `excess 9 = log 3` |
+
+### Boundary results (ideas 3 + 6 + 8) — where constant bounds provably die
+| Theorem | Module | What it says |
+|---|---|---|
+| `three_pow_two_pow`, `boundary_family` | `Shadows/AbcBoundary` | `3^(2^(n+1)) = 2^(n+3)·m + 1`; family `1 + b = c` with `rad(abc) ≤ 6m < c / 2^n` |
+| `no_constant_abc` | `Shadows/AbcBoundary` | **abc with ε = 0 is FALSE** (integer Mason–Stothers analogue fails) |
+| `powerful_unbounded` | `Shadows/AbcBoundary` | `c / rad c` is unbounded over coprime triples |
+| `naive_powerful_bound_false` | `Shadows/AbcBoundary` | the naive `P(c) ≤ K·rad(abc)^(1/2)` is FALSE — the factor `rad a·rad b` is necessary |
 
 ### Conditional reduction (H) ⟹ abc — pipeline, (H) un-discharged
 | Theorem | Module | What it says |
@@ -61,6 +79,7 @@ Full library builds clean (`lake build` — 8723 jobs). Audit: `ShtukaHeight/Aud
 |---|---|---|
 | `AbcConjecture` | `Conjecture/Statements` | OPEN |
 | `HeightHypothesis` (the shtuka hypothesis H) | `Conjecture/Statements` | OPEN — abc-strength |
+| `PowerfulSplitBound`, `LocalExcessBound` | `Shadows/PowerfulSplit` | OPEN — each proved *equivalent* to abc |
 | `ProductFormulaRoute` | `Reductions/HeightPipeline` | OPEN — *weaker* than (H) (only the triples are constrained), yet still ⟹ abc |
 | ERH, Mordell, BSD, Bombieri–Lang, Hall, Pillai | — | would-be shadows of (H); conditional, deliberately not stubbed |
 
@@ -72,7 +91,10 @@ Full library builds clean (`lake build` — 8723 jobs). Audit: `ShtukaHeight/Aud
   they assume abc and do not advance it.
 - The (H) ⟹ abc pipeline is a **reduction**: (H) / `ProductFormulaRoute` ride as
   explicit un-discharged inputs. Proving (H) is at least as hard as proving abc.
-- `abc_iff_delta` is a definitional log-transform, not progress on abc.
+- `abc_iff_delta`, `abc_iff_powerfulSplit` and `abc_iff_localExcess` are exact
+  reformulations: they isolate where abc is hard, they do not make it easier.
+- `naive_powerful_bound_false` corrects an earlier informal claim that
+  `P(c) ≤ K·rad(abc)^ε` was equivalent to abc: it is false.
 - `Engine/*` is the elementary mediant/duality layer, not the full HN filtration.
 
 ## What is deliberately absent

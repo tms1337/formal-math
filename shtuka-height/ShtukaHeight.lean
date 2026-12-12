@@ -22,3 +22,5 @@ import ShtukaHeight.Reductions.HeightPipeline
 
 import ShtukaHeight.Shadows.AbcSquarefree
 import ShtukaHeight.Shadows.AbcConsequences
+import ShtukaHeight.Shadows.PowerfulSplit
+import ShtukaHeight.Shadows.AbcBoundary
