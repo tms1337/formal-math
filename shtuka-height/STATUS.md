@@ -24,6 +24,11 @@ Full library builds clean (`lake build` — 2017 jobs). Audit: `ShtukaHeight/Aud
 | `slope_le_max`, `min_le_slope` | `Engine/Slope` | mediant/slope inequality: weighted slope lies between per-piece bounds (elementary core of HN slope) |
 | `slope_le_max_sat`, `min_le_slope_sat`, `slope_mem_Icc` | `Engine/Slope` | witnesses + `slope ∈ Icc(min,max)` |
 | `rad_dvd`, `rad_pos`, `rad_ne_zero`, `rad_le_self`, `rad_mul_coprime` | `Conjecture/Radical` | basic facts about `rad n = ∏ primeFactors` |
+| `mediant_lower`, `mediant_upper`, `mediant_mem_Icc` | `Engine/HNPolygon` | two-term mediant: `(a+b)/(p+q)` lies between `a/p` and `b/q` |
+| `WeightedConfig` + `totalRank_pos`, `subRank_pos` | `Engine/HNPolygon` | finite weighted config (rank>0, degree); positivity of ranks |
+| `slope_mem_Icc_subComplement` | `Engine/HNPolygon` | total slope is the mediant of a sub-family's slope and its complement's (core HN mediant identity) |
+| `subSlope_le_iff_le_complementSlope` | `Engine/HNPolygon` | a sub is non-destabilizing ⟺ its complementary quotient is (HN duality) |
+| `subComplement_sat` | `Engine/HNPolygon` | non-vacuity witness (`Fin 2`, sub `{0}`, complement `{1}`) |
 
 ## Stated only — NOT proven (recorded as `def : Prop`, assert nothing)
 
@@ -37,6 +42,7 @@ Full library builds clean (`lake build` — 2017 jobs). Audit: `ShtukaHeight/Aud
 - `abc_iff_delta` is a definitional log-transform, not progress on abc. It uses `1 ≤ rad` (slightly stronger than the `0 < rad` strictly needed).
 - `Engine/Slope` is the *elementary* mediant inequality, not the full Harder–Narasimhan slope theorem over a category of bundles.
 - `QuadraticHeight` carries an explicit `map_zsmul` field because `map_neg` is provably **not** a consequence of the ℕ-scaling law (counterexample on ℤ).
+- `Engine/HNPolygon` is the *mediant/duality* layer on finite configs — it is the exact arithmetic of HN slopes, but not yet the HN **filtration** (existence/uniqueness of the canonical destabilizing sub), which needs an order/well-foundedness argument over sub-families.
 
 ## What is deliberately absent
 No classical result that would require objects missing from Mathlib (absolute shtukas, Arakelov RR on Spec ℤ, Bost's archimedean bound) is stubbed. Omitted, not faked.

@@ -8,6 +8,7 @@ import ShtukaHeight.Core.ConditionalBound
 import ShtukaHeight.Core.QuadraticHeight
 import ShtukaHeight.Core.Delta
 import ShtukaHeight.Engine.Slope
+import ShtukaHeight.Engine.HNPolygon
 import ShtukaHeight.Negative.NoFiniteFieldHeight
 import ShtukaHeight.Conjecture.Radical
 
@@ -38,3 +39,8 @@ import ShtukaHeight.Conjecture.Radical
 #print axioms ShtukaHeight.Conjecture.rad_ne_zero
 #print axioms ShtukaHeight.Conjecture.rad_le_self
 #print axioms ShtukaHeight.Conjecture.rad_mul_coprime
+-- Engine/HNPolygon
+#print axioms ShtukaHeight.Engine.mediant_mem_Icc
+#print axioms ShtukaHeight.Engine.slope_mem_Icc_subComplement
+#print axioms ShtukaHeight.Engine.subSlope_le_iff_le_complementSlope
+#print axioms ShtukaHeight.Engine.subComplement_sat
