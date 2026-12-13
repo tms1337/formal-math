@@ -301,6 +301,98 @@
       ],
       "red_test": "OPEN: every encoded statement as one Prop; statement only",
       "status": "pending"
+    },
+    {
+      "name": "Energy",
+      "path": "ArithGraph/L0_Prelude/Energy.lean",
+      "layer": "L0",
+      "wave": 6,
+      "imports": [
+        "Walk"
+      ],
+      "owner": "lane-op",
+      "kind": "theorem",
+      "decls": [
+        "ArithGraph.walkLen_mul",
+        "ArithGraph.walkLen_gcd_add_lcm",
+        "ArithGraph.walkLen_eq_support_add_excess",
+        "ArithGraph.walkLen_add_ne"
+      ],
+      "red_test": "multiplication, gcd+lcm and rad+excess conserve walk length; addition does not (1+1)",
+      "open": false,
+      "status": "pending"
+    },
+    {
+      "name": "Positivity",
+      "path": "ArithGraph/L1_Abstractions/Positivity.lean",
+      "layer": "L1",
+      "wave": 6,
+      "imports": [],
+      "owner": "lane-op",
+      "kind": "theorem",
+      "decls": [
+        "ArithGraph.three_four_one",
+        "ArithGraph.norm_dirichlet_le",
+        "ArithGraph.mertens_nonneg"
+      ],
+      "red_test": "P => |Z(s+it)| <= Z(s); K => 3 F(0) + 4 F(t) + F(2t) >= 0; equality of 3+4cos+cos2 at pi",
+      "open": false,
+      "status": "pending"
+    },
+    {
+      "name": "Bosonic",
+      "path": "ArithGraph/L1_Abstractions/Bosonic.lean",
+      "layer": "L1",
+      "wave": 6,
+      "imports": [],
+      "owner": "lane-op",
+      "kind": "theorem",
+      "decls": [
+        "ArithGraph.geometric_bosonic",
+        "ArithGraph.fermion_not_bosonic",
+        "ArithGraph.gcd_local"
+      ],
+      "red_test": "geometric local factors are bosonic (K); 1 + c x is not; gcd of two geometric is geometric q^2",
+      "open": false,
+      "status": "pending"
+    },
+    {
+      "name": "LeeYangCounter",
+      "path": "ArithGraph/L3_Instances/LeeYangCounter.lean",
+      "layer": "L3",
+      "wave": 6,
+      "imports": [],
+      "owner": "lane-op",
+      "kind": "theorem",
+      "decls": [
+        "ArithGraph.counter_factor_zero",
+        "ArithGraph.one_lt_counter_s_re",
+        "ArithGraph.counterWeight_nonneg",
+        "ArithGraph.counterWeight_mul"
+      ],
+      "red_test": "a positive multiplicative weight whose factor at 2 vanishes at s with Re s = log2 3 > 1",
+      "open": false,
+      "status": "pending"
+    },
+    {
+      "name": "Hierarchy",
+      "path": "ArithGraph/L6_Top/Hierarchy.lean",
+      "layer": "L6",
+      "wave": 7,
+      "imports": [
+        "Energy",
+        "Positivity",
+        "Bosonic",
+        "LeeYangCounter"
+      ],
+      "owner": "lane-op",
+      "kind": "theorem",
+      "decls": [
+        "ArithGraph.hierarchy"
+      ],
+      "red_test": "conjunction: P=>unitary, K=>3-4-1, P&X do not give zero-free, bosons vs fermions, x conserves energy and + does not",
+      "open": false,
+      "status": "pending"
     }
   ]
 }

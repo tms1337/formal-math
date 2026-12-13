@@ -1,275 +1,357 @@
 {
-  "project": "ArithGraph",
-  "params": {
-    "allowed_axioms": "Audit/ALLOWED.txt",
-    "max_lane_minutes": 20,
-    "witness_min_per_node": 2
+ "project": "ArithGraph",
+ "params": {
+  "allowed_axioms": "Audit/ALLOWED.txt",
+  "max_lane_minutes": 20,
+  "witness_min_per_node": 2
+ },
+ "negative_list": [],
+ "nodes": [
+  {
+   "name": "Walk",
+   "path": "ArithGraph/L0_Prelude/Walk.lean",
+   "layer": "L0",
+   "wave": 0,
+   "imports": [],
+   "owner": "lane-W",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.walkLen_eq_log",
+    "ArithGraph.support_eq_log_rad",
+    "ArithGraph.support_le_walkLen",
+    "ArithGraph.one_le_rad"
+   ],
+   "red_test": "walk length of n is log n (product formula over N); support = log rad <= walk length; 1+8=9: log 6 < log 9"
   },
-  "negative_list": [],
-  "nodes": [
-    {
-      "name": "Walk",
-      "path": "ArithGraph/L0_Prelude/Walk.lean",
-      "layer": "L0",
-      "wave": 0,
-      "imports": [],
-      "owner": "lane-W",
-      "kind": "theorem",
-      "decls": [
-        "ArithGraph.walkLen_eq_log",
-        "ArithGraph.support_eq_log_rad",
-        "ArithGraph.support_le_walkLen",
-        "ArithGraph.one_le_rad"
-      ],
-      "red_test": "walk length of n is log n (product formula over N); support = log rad <= walk length; 1+8=9: log 6 < log 9"
-    },
-    {
-      "name": "Trace",
-      "path": "ArithGraph/L0_Prelude/Trace.lean",
-      "layer": "L0",
-      "wave": 0,
-      "imports": [],
-      "owner": "lane-T",
-      "kind": "theorem",
-      "decls": [
-        "ArithGraph.trace_adjMatrix_pow"
-      ],
-      "red_test": "trace of A^k = number of closed walks of length k; K3 has 6 closed walks of length 2"
-    },
-    {
-      "name": "FibWalk",
-      "path": "ArithGraph/L0_Prelude/FibWalk.lean",
-      "layer": "L0",
-      "wave": 0,
-      "imports": [],
-      "owner": "lane-F",
-      "kind": "theorem",
-      "decls": [
-        "ArithGraph.fibM_pow_succ",
-        "ArithGraph.fib_eq_walks"
-      ],
-      "red_test": "a linear recurrence is a walk count: (fibM^n) 0 1 = fib n; (fibM^10) 0 1 = 55"
-    },
-    {
-      "name": "Proximity",
-      "path": "ArithGraph/L1_Abstractions/Proximity.lean",
-      "layer": "L1",
-      "wave": 0,
-      "imports": [],
-      "owner": "lane-P",
-      "kind": "theorem",
-      "decls": [
-        "ArithGraph.prox_lt_iff",
-        "ArithGraph.prox_nonneg_of_le_one"
-      ],
-      "red_test": "proximity -log|a-x| < r log y  <->  y^(-r) < |a-x|; sqrt 2 is algebraic and irrational"
-    },
-    {
-      "name": "Spectral",
-      "path": "ArithGraph/L1_Abstractions/Spectral.lean",
-      "layer": "L1",
-      "wave": 0,
-      "imports": [],
-      "owner": "lane-S",
-      "kind": "theorem",
-      "decls": [
-        "ArithGraph.stripRH_of_riemannHypothesis",
-        "ArithGraph.stripRH_of_trivialCover"
-      ],
-      "red_test": "Mathlib RH => zeros with Re>0, s<>1 on the line; Ramanujan trivial cover (entire Z = (s-1)zeta on Re>1) => same (identity theorem)"
-    },
-    {
-      "name": "AbcGraph",
-      "path": "ArithGraph/L4_Routes/AbcGraph.lean",
-      "layer": "L4",
-      "wave": 1,
-      "imports": [
-        "Walk"
-      ],
-      "owner": "lane-A",
-      "kind": "theorem",
-      "decls": [
-        "ArithGraph.abcGraph_iff_classical",
-        "ArithGraph.abcGraph_of_towerForm",
-        "ArithGraph.abc_epsilon_zero_false"
-      ],
-      "red_test": "graph abc (walkLen c <= (1+eps) support(abc) + C) <-> classical abc; tower-constant form => graph abc; eps=0,C=0 fails at 1+8=9"
-    },
-    {
-      "name": "Dictionary",
-      "path": "ArithGraph/L6_Top/Dictionary.lean",
-      "layer": "L6",
-      "wave": 2,
-      "imports": [
-        "AbcGraph",
-        "Proximity",
-        "Spectral",
-        "Trace",
-        "FibWalk"
-      ],
-      "owner": "main",
-      "kind": "theorem",
-      "decls": [
-        "ArithGraph.dictionary"
-      ],
-      "red_test": "conjunction of every proved bridge of the dictionary"
-    },
-    {
-      "name": "NineFacts",
-      "path": "ArithGraph/L6_Top/NineFacts.lean",
-      "layer": "L6",
-      "wave": 2,
-      "imports": [
-        "AbcGraph",
-        "Proximity",
-        "Spectral"
-      ],
-      "owner": "main",
-      "kind": "theorem",
-      "open": true,
-      "decls": [
-        "ArithGraph.nineFacts_encoded"
-      ],
-      "red_test": "OPEN: the encoded facts (strip RH, graph abc, graph Roth) as one Prop; statement only"
-    },
-    {
-      "name": "Height",
-      "path": "ArithGraph/L1_Abstractions/Height.lean",
-      "layer": "L1",
-      "wave": 3,
-      "imports": [],
-      "owner": "lane-H",
-      "kind": "theorem",
-      "decls": [
-        "ArithGraph.ht_nonneg",
-        "ArithGraph.finite_ball",
-        "ArithGraph.ht_div_of_coprime"
-      ],
-      "red_test": "height of a rational node is log max(|num|,den) >= 0; a ball of finite radius holds finitely many nodes (Northcott over Q); ht(a/c) = log c for coprime a <= c"
-    },
-    {
-      "name": "ZilberPink",
-      "path": "ArithGraph/L3_Instances/ZilberPink.lean",
-      "layer": "L3",
-      "wave": 3,
-      "imports": [],
-      "owner": "lane-Z",
-      "kind": "theorem",
-      "decls": [
-        "ArithGraph.norm_eq_one_of_isTorsion",
-        "ArithGraph.specialOnLine_re",
-        "ArithGraph.specialOnLine_finite",
-        "ArithGraph.omega_mem_specialOnLine",
-        "ArithGraph.specialOnLine_finite_of_lang"
-      ],
-      "red_test": "unlikely intersection: torsion points of G_m^2 on the line x + y = 1 are finite (both have real part 1/2); the sixth roots of unity give one"
-    },
-    {
-      "name": "Shtuka",
-      "path": "ArithGraph/L1_Abstractions/Shtuka.lean",
-      "layer": "L1",
-      "wave": 3,
-      "imports": [
-        "Spectral"
-      ],
-      "owner": "lane-K",
-      "kind": "theorem",
-      "decls": [
-        "ArithGraph.stripRH_of_hilbertPolya",
-        "ArithGraph.graphZeta_coeff_one"
-      ],
-      "red_test": "a self-adjoint operator whose spectrum carries the zeros (the role of an absolute shtuka) gives StripRH; for a finite graph the u-coefficient of det(1 - uA) is -trace A"
-    },
-    {
-      "name": "Skolem",
-      "path": "ArithGraph/L3_Instances/Skolem.lean",
-      "layer": "L3",
-      "wave": 3,
-      "imports": [
-        "FibWalk"
-      ],
-      "owner": "lane-S2",
-      "kind": "theorem",
-      "decls": [
-        "ArithGraph.skolem_order_one",
-        "ArithGraph.fib_walks_zero_iff",
-        "ArithGraph.skolemGraph_fib"
-      ],
-      "red_test": "zeros of walk counts: order-1 recurrence vanishes iff u0 = 0 or c = 0; Fibonacci walk count vanishes only at k = 0 (finite set + no progressions)"
-    },
-    {
-      "name": "Mordell",
-      "path": "ArithGraph/L3_Instances/Mordell.lean",
-      "layer": "L3",
-      "wave": 4,
-      "imports": [
-        "Height"
-      ],
-      "owner": "lane-M",
-      "kind": "theorem",
-      "decls": [
-        "ArithGraph.finite_of_mordellGraphFor",
-        "ArithGraph.fermat_quartic_points",
-        "ArithGraph.mordell_fermat_quartic",
-        "ArithGraph.mordell_line_false"
-      ],
-      "red_test": "all rational nodes of x^4 + y^4 = 1 lie in the ball of radius 0 (via FLT 4), so finitely many; the genus-0 line x + y = 1 has no ball"
-    },
-    {
-      "name": "Vojta",
-      "path": "ArithGraph/L4_Routes/Vojta.lean",
-      "layer": "L4",
-      "wave": 4,
-      "imports": [
-        "Height",
-        "AbcGraph"
-      ],
-      "owner": "lane-V",
-      "kind": "theorem",
-      "decls": [
-        "ArithGraph.vojtaP1_iff_abcGraph"
-      ],
-      "red_test": "Vojta on P^1 minus {0,1,oo}: ht(a/c) <= (1+eps) support(abc) + C is exactly graph abc"
-    },
-    {
-      "name": "DictionaryFive",
-      "path": "ArithGraph/L6_Top/DictionaryFive.lean",
-      "layer": "L6",
-      "wave": 5,
-      "imports": [
-        "Mordell",
-        "Vojta",
-        "ZilberPink",
-        "Shtuka",
-        "Skolem"
-      ],
-      "owner": "main",
-      "kind": "theorem",
-      "decls": [
-        "ArithGraph.dictionary_five"
-      ],
-      "red_test": "conjunction of the bridges for the five added facts"
-    },
-    {
-      "name": "AllNine",
-      "path": "ArithGraph/L6_Top/AllNine.lean",
-      "layer": "L6",
-      "wave": 5,
-      "imports": [
-        "Mordell",
-        "Vojta",
-        "ZilberPink",
-        "Shtuka",
-        "Skolem",
-        "NineFacts"
-      ],
-      "owner": "main",
-      "kind": "theorem",
-      "open": true,
-      "decls": [
-        "ArithGraph.allNine_encoded"
-      ],
-      "red_test": "OPEN: every encoded statement as one Prop; statement only"
-    }
-  ]
+  {
+   "name": "Trace",
+   "path": "ArithGraph/L0_Prelude/Trace.lean",
+   "layer": "L0",
+   "wave": 0,
+   "imports": [],
+   "owner": "lane-T",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.trace_adjMatrix_pow"
+   ],
+   "red_test": "trace of A^k = number of closed walks of length k; K3 has 6 closed walks of length 2"
+  },
+  {
+   "name": "FibWalk",
+   "path": "ArithGraph/L0_Prelude/FibWalk.lean",
+   "layer": "L0",
+   "wave": 0,
+   "imports": [],
+   "owner": "lane-F",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.fibM_pow_succ",
+    "ArithGraph.fib_eq_walks"
+   ],
+   "red_test": "a linear recurrence is a walk count: (fibM^n) 0 1 = fib n; (fibM^10) 0 1 = 55"
+  },
+  {
+   "name": "Proximity",
+   "path": "ArithGraph/L1_Abstractions/Proximity.lean",
+   "layer": "L1",
+   "wave": 0,
+   "imports": [],
+   "owner": "lane-P",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.prox_lt_iff",
+    "ArithGraph.prox_nonneg_of_le_one"
+   ],
+   "red_test": "proximity -log|a-x| < r log y  <->  y^(-r) < |a-x|; sqrt 2 is algebraic and irrational"
+  },
+  {
+   "name": "Spectral",
+   "path": "ArithGraph/L1_Abstractions/Spectral.lean",
+   "layer": "L1",
+   "wave": 0,
+   "imports": [],
+   "owner": "lane-S",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.stripRH_of_riemannHypothesis",
+    "ArithGraph.stripRH_of_trivialCover"
+   ],
+   "red_test": "Mathlib RH => zeros with Re>0, s<>1 on the line; Ramanujan trivial cover (entire Z = (s-1)zeta on Re>1) => same (identity theorem)"
+  },
+  {
+   "name": "AbcGraph",
+   "path": "ArithGraph/L4_Routes/AbcGraph.lean",
+   "layer": "L4",
+   "wave": 1,
+   "imports": [
+    "Walk"
+   ],
+   "owner": "lane-A",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.abcGraph_iff_classical",
+    "ArithGraph.abcGraph_of_towerForm",
+    "ArithGraph.abc_epsilon_zero_false"
+   ],
+   "red_test": "graph abc (walkLen c <= (1+eps) support(abc) + C) <-> classical abc; tower-constant form => graph abc; eps=0,C=0 fails at 1+8=9"
+  },
+  {
+   "name": "Dictionary",
+   "path": "ArithGraph/L6_Top/Dictionary.lean",
+   "layer": "L6",
+   "wave": 2,
+   "imports": [
+    "AbcGraph",
+    "Proximity",
+    "Spectral",
+    "Trace",
+    "FibWalk"
+   ],
+   "owner": "main",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.dictionary"
+   ],
+   "red_test": "conjunction of every proved bridge of the dictionary"
+  },
+  {
+   "name": "NineFacts",
+   "path": "ArithGraph/L6_Top/NineFacts.lean",
+   "layer": "L6",
+   "wave": 2,
+   "imports": [
+    "AbcGraph",
+    "Proximity",
+    "Spectral"
+   ],
+   "owner": "main",
+   "kind": "theorem",
+   "open": true,
+   "decls": [
+    "ArithGraph.nineFacts_encoded"
+   ],
+   "red_test": "OPEN: the encoded facts (strip RH, graph abc, graph Roth) as one Prop; statement only"
+  },
+  {
+   "name": "Height",
+   "path": "ArithGraph/L1_Abstractions/Height.lean",
+   "layer": "L1",
+   "wave": 3,
+   "imports": [],
+   "owner": "lane-H",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.ht_nonneg",
+    "ArithGraph.finite_ball",
+    "ArithGraph.ht_div_of_coprime"
+   ],
+   "red_test": "height of a rational node is log max(|num|,den) >= 0; a ball of finite radius holds finitely many nodes (Northcott over Q); ht(a/c) = log c for coprime a <= c"
+  },
+  {
+   "name": "ZilberPink",
+   "path": "ArithGraph/L3_Instances/ZilberPink.lean",
+   "layer": "L3",
+   "wave": 3,
+   "imports": [],
+   "owner": "lane-Z",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.norm_eq_one_of_isTorsion",
+    "ArithGraph.specialOnLine_re",
+    "ArithGraph.specialOnLine_finite",
+    "ArithGraph.omega_mem_specialOnLine",
+    "ArithGraph.specialOnLine_finite_of_lang"
+   ],
+   "red_test": "unlikely intersection: torsion points of G_m^2 on the line x + y = 1 are finite (both have real part 1/2); the sixth roots of unity give one"
+  },
+  {
+   "name": "Shtuka",
+   "path": "ArithGraph/L1_Abstractions/Shtuka.lean",
+   "layer": "L1",
+   "wave": 3,
+   "imports": [
+    "Spectral"
+   ],
+   "owner": "lane-K",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.stripRH_of_hilbertPolya",
+    "ArithGraph.graphZeta_coeff_one"
+   ],
+   "red_test": "a self-adjoint operator whose spectrum carries the zeros (the role of an absolute shtuka) gives StripRH; for a finite graph the u-coefficient of det(1 - uA) is -trace A"
+  },
+  {
+   "name": "Skolem",
+   "path": "ArithGraph/L3_Instances/Skolem.lean",
+   "layer": "L3",
+   "wave": 3,
+   "imports": [
+    "FibWalk"
+   ],
+   "owner": "lane-S2",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.skolem_order_one",
+    "ArithGraph.fib_walks_zero_iff",
+    "ArithGraph.skolemGraph_fib"
+   ],
+   "red_test": "zeros of walk counts: order-1 recurrence vanishes iff u0 = 0 or c = 0; Fibonacci walk count vanishes only at k = 0 (finite set + no progressions)"
+  },
+  {
+   "name": "Mordell",
+   "path": "ArithGraph/L3_Instances/Mordell.lean",
+   "layer": "L3",
+   "wave": 4,
+   "imports": [
+    "Height"
+   ],
+   "owner": "lane-M",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.finite_of_mordellGraphFor",
+    "ArithGraph.fermat_quartic_points",
+    "ArithGraph.mordell_fermat_quartic",
+    "ArithGraph.mordell_line_false"
+   ],
+   "red_test": "all rational nodes of x^4 + y^4 = 1 lie in the ball of radius 0 (via FLT 4), so finitely many; the genus-0 line x + y = 1 has no ball"
+  },
+  {
+   "name": "Vojta",
+   "path": "ArithGraph/L4_Routes/Vojta.lean",
+   "layer": "L4",
+   "wave": 4,
+   "imports": [
+    "Height",
+    "AbcGraph"
+   ],
+   "owner": "lane-V",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.vojtaP1_iff_abcGraph"
+   ],
+   "red_test": "Vojta on P^1 minus {0,1,oo}: ht(a/c) <= (1+eps) support(abc) + C is exactly graph abc"
+  },
+  {
+   "name": "DictionaryFive",
+   "path": "ArithGraph/L6_Top/DictionaryFive.lean",
+   "layer": "L6",
+   "wave": 5,
+   "imports": [
+    "Mordell",
+    "Vojta",
+    "ZilberPink",
+    "Shtuka",
+    "Skolem"
+   ],
+   "owner": "main",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.dictionary_five"
+   ],
+   "red_test": "conjunction of the bridges for the five added facts"
+  },
+  {
+   "name": "AllNine",
+   "path": "ArithGraph/L6_Top/AllNine.lean",
+   "layer": "L6",
+   "wave": 5,
+   "imports": [
+    "Mordell",
+    "Vojta",
+    "ZilberPink",
+    "Shtuka",
+    "Skolem",
+    "NineFacts"
+   ],
+   "owner": "main",
+   "kind": "theorem",
+   "open": true,
+   "decls": [
+    "ArithGraph.allNine_encoded"
+   ],
+   "red_test": "OPEN: every encoded statement as one Prop; statement only"
+  },
+  {
+   "name": "Energy",
+   "path": "ArithGraph/L0_Prelude/Energy.lean",
+   "layer": "L0",
+   "wave": 6,
+   "imports": [
+    "Walk"
+   ],
+   "owner": "lane-op",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.walkLen_mul",
+    "ArithGraph.walkLen_gcd_add_lcm",
+    "ArithGraph.walkLen_eq_support_add_excess",
+    "ArithGraph.walkLen_add_ne"
+   ],
+   "red_test": "multiplication, gcd+lcm and rad+excess conserve walk length; addition does not (1+1)"
+  },
+  {
+   "name": "Positivity",
+   "path": "ArithGraph/L1_Abstractions/Positivity.lean",
+   "layer": "L1",
+   "wave": 6,
+   "imports": [],
+   "owner": "lane-op",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.three_four_one",
+    "ArithGraph.norm_dirichlet_le",
+    "ArithGraph.mertens_nonneg"
+   ],
+   "red_test": "P => |Z(s+it)| <= Z(s); K => 3 F(0) + 4 F(t) + F(2t) >= 0; equality of 3+4cos+cos2 at pi"
+  },
+  {
+   "name": "Bosonic",
+   "path": "ArithGraph/L1_Abstractions/Bosonic.lean",
+   "layer": "L1",
+   "wave": 6,
+   "imports": [],
+   "owner": "lane-op",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.geometric_bosonic",
+    "ArithGraph.fermion_not_bosonic",
+    "ArithGraph.gcd_local"
+   ],
+   "red_test": "geometric local factors are bosonic (K); 1 + c x is not; gcd of two geometric is geometric q^2"
+  },
+  {
+   "name": "LeeYangCounter",
+   "path": "ArithGraph/L3_Instances/LeeYangCounter.lean",
+   "layer": "L3",
+   "wave": 6,
+   "imports": [],
+   "owner": "lane-op",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.counter_factor_zero",
+    "ArithGraph.one_lt_counter_s_re",
+    "ArithGraph.counterWeight_nonneg",
+    "ArithGraph.counterWeight_mul"
+   ],
+   "red_test": "a positive multiplicative weight whose factor at 2 vanishes at s with Re s = log2 3 > 1"
+  },
+  {
+   "name": "Hierarchy",
+   "path": "ArithGraph/L6_Top/Hierarchy.lean",
+   "layer": "L6",
+   "wave": 7,
+   "imports": [
+    "Energy",
+    "Positivity",
+    "Bosonic",
+    "LeeYangCounter"
+   ],
+   "owner": "lane-op",
+   "kind": "theorem",
+   "decls": [
+    "ArithGraph.hierarchy"
+   ],
+   "red_test": "conjunction: P=>unitary, K=>3-4-1, P&X do not give zero-free, bosons vs fermions, x conserves energy and + does not"
+  }
+ ]
 }

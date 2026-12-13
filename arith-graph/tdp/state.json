@@ -342,5 +342,25 @@
     "c3": "green",
     "red": true,
     "red_reason": "Tests/AllNineTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L6_Top/AllNine.olean' of module ArithGraph.L6_Top.AllNine does not exist"
+  },
+  "Energy": {
+    "red": true,
+    "red_reason": "Tests/EnergyTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L0_Prelude/Energy.olean' of module ArithGraph.L0_Prelude.Energy does not exist"
+  },
+  "Positivity": {
+    "red": true,
+    "red_reason": "Tests/PositivityTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L1_Abstractions/Positivity.olean' of module ArithGraph.L1_Abstractions.Positivity does not exist"
+  },
+  "Bosonic": {
+    "red": true,
+    "red_reason": "Tests/BosonicTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L1_Abstractions/Bosonic.olean' of module ArithGraph.L1_Abstractions.Bosonic does not exist"
+  },
+  "LeeYangCounter": {
+    "red": true,
+    "red_reason": "Tests/LeeYangCounterTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L3_Instances/LeeYangCounter.olean' of module ArithGraph.L3_Instances.LeeYangCounter does not exist"
+  },
+  "Hierarchy": {
+    "red": true,
+    "red_reason": "Tests/HierarchyTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L6_Top/Hierarchy.olean' of module ArithGraph.L6_Top.Hierarchy does not exist"
   }
 }
