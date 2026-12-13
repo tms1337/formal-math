@@ -9,7 +9,7 @@ open ArithGraph
 -- contract: a local factor sum a_k x^k (a_0 = 1) is bosonic when x F'/F = sum c_k x^k has c >= 0,
 -- i.e. log F has non-negative coefficients (c_k = k * b_k)
 example (a : ℕ → ℝ) : IsBosonicLocal a ↔ (a 0 = 1 ∧ ∃ c : ℕ → ℝ, (∀ k, 0 ≤ c k) ∧
-    ∀ k, 1 ≤ k → (k : ℝ) * a k = ∑ j ∈ Finset.Icc 1 k, c j * a (k - j)) := Iff.rfl
+    ∀ k : ℕ, 1 ≤ k → (k : ℝ) * a k = ∑ j ∈ Finset.Icc 1 k, c j * a (k - j)) := Iff.rfl
 -- contract: geometric (bose) local factors are bosonic
 example : ∀ q : ℝ, 0 ≤ q → IsBosonicLocal (fun k => q ^ k) := geometric_bosonic
 -- contract: the fermionic factor 1 + c x (occupation 0 or 1) is not

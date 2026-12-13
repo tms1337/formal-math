@@ -1,6 +1,6 @@
 {
   "Walk": {
-    "ts": 1797113694,
+    "ts": 1797123861,
     "c1": "green",
     "axioms": {
       "ArithGraph.walkLen_eq_log": [
@@ -30,7 +30,7 @@
     "red_reason": "Tests/WalkTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "Trace": {
-    "ts": 1797113703,
+    "ts": 1797123871,
     "c1": "green",
     "axioms": {
       "ArithGraph.trace_adjMatrix_pow": [
@@ -45,7 +45,7 @@
     "red_reason": "Tests/TraceTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "FibWalk": {
-    "ts": 1797113713,
+    "ts": 1797123880,
     "c1": "green",
     "axioms": {
       "ArithGraph.fibM_pow_succ": [
@@ -65,7 +65,7 @@
     "red_reason": "Tests/FibWalkTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "Proximity": {
-    "ts": 1797113723,
+    "ts": 1797123890,
     "c1": "green",
     "axioms": {
       "ArithGraph.prox_lt_iff": [
@@ -85,7 +85,7 @@
     "red_reason": "Tests/ProximityTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "Spectral": {
-    "ts": 1797113733,
+    "ts": 1797123901,
     "c1": "green",
     "axioms": {
       "ArithGraph.stripRH_of_riemannHypothesis": [
@@ -105,7 +105,7 @@
     "red_reason": "Tests/SpectralTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "AbcGraph": {
-    "ts": 1797113743,
+    "ts": 1797123911,
     "c1": "green",
     "axioms": {
       "ArithGraph.abcGraph_iff_classical": [
@@ -130,7 +130,7 @@
     "red_reason": "Tests/AbcGraphTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "Dictionary": {
-    "ts": 1797113752,
+    "ts": 1797123921,
     "c1": "green",
     "axioms": {
       "ArithGraph.dictionary": [
@@ -145,7 +145,7 @@
     "red_reason": "Tests/DictionaryTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "NineFacts": {
-    "ts": 1797113762,
+    "ts": 1797123931,
     "c1": "green",
     "axioms": {
       "ArithGraph.nineFacts_encoded": [
@@ -162,7 +162,7 @@
     "red_reason": "Tests/NineFactsTest.lean:1:0: error: unknown module prefix 'ArithGraph'"
   },
   "Height": {
-    "ts": 1797113772,
+    "ts": 1797123941,
     "c1": "green",
     "axioms": {
       "ArithGraph.ht_nonneg": [
@@ -187,7 +187,7 @@
     "red_reason": "Tests/HeightTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L1_Abstractions/Height.olean' of module ArithGraph.L1_Abstractions.Height does not exist"
   },
   "ZilberPink": {
-    "ts": 1797113782,
+    "ts": 1797123952,
     "c1": "green",
     "axioms": {
       "ArithGraph.norm_eq_one_of_isTorsion": [
@@ -222,7 +222,7 @@
     "red_reason": "Tests/ZilberPinkTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L3_Instances/ZilberPink.olean' of module ArithGraph.L3_Instances.ZilberPink does not exist"
   },
   "Shtuka": {
-    "ts": 1797113792,
+    "ts": 1797123962,
     "c1": "green",
     "axioms": {
       "ArithGraph.stripRH_of_hilbertPolya": [
@@ -242,7 +242,7 @@
     "red_reason": "Tests/ShtukaTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L1_Abstractions/Shtuka.olean' of module ArithGraph.L1_Abstractions.Shtuka does not exist"
   },
   "Skolem": {
-    "ts": 1797113802,
+    "ts": 1797123972,
     "c1": "green",
     "axioms": {
       "ArithGraph.skolem_order_one": [
@@ -267,7 +267,7 @@
     "red_reason": "Tests/SkolemTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L3_Instances/Skolem.olean' of module ArithGraph.L3_Instances.Skolem does not exist"
   },
   "Mordell": {
-    "ts": 1797113811,
+    "ts": 1797123982,
     "c1": "green",
     "axioms": {
       "ArithGraph.finite_of_mordellGraphFor": [
@@ -297,7 +297,7 @@
     "red_reason": "Tests/MordellTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L3_Instances/Mordell.olean' of module ArithGraph.L3_Instances.Mordell does not exist"
   },
   "Vojta": {
-    "ts": 1797113821,
+    "ts": 1797123992,
     "c1": "green",
     "axioms": {
       "ArithGraph.vojtaP1_iff_abcGraph": [
@@ -312,7 +312,7 @@
     "red_reason": "Tests/VojtaTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L4_Routes/Vojta.olean' of module ArithGraph.L4_Routes.Vojta does not exist"
   },
   "DictionaryFive": {
-    "ts": 1797113830,
+    "ts": 1797124002,
     "c1": "green",
     "axioms": {
       "ArithGraph.dictionary_five": [
@@ -327,7 +327,7 @@
     "red_reason": "Tests/DictionaryFiveTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L6_Top/DictionaryFive.olean' of module ArithGraph.L6_Top.DictionaryFive does not exist"
   },
   "AllNine": {
-    "ts": 1797113840,
+    "ts": 1797124013,
     "c1": "green",
     "axioms": {
       "ArithGraph.allNine_encoded": [
@@ -344,22 +344,127 @@
     "red_reason": "Tests/AllNineTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L6_Top/AllNine.olean' of module ArithGraph.L6_Top.AllNine does not exist"
   },
   "Energy": {
+    "ts": 1797124023,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.walkLen_mul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.walkLen_gcd_add_lcm": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.walkLen_eq_support_add_excess": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.walkLen_add_ne": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "green",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/EnergyTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L0_Prelude/Energy.olean' of module ArithGraph.L0_Prelude.Energy does not exist"
   },
   "Positivity": {
+    "ts": 1797124033,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.three_four_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.norm_dirichlet_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.mertens_nonneg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "green",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/PositivityTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L1_Abstractions/Positivity.olean' of module ArithGraph.L1_Abstractions.Positivity does not exist"
   },
   "Bosonic": {
+    "ts": 1797124043,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.geometric_bosonic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.fermion_not_bosonic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.gcd_local": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "green",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/BosonicTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L1_Abstractions/Bosonic.olean' of module ArithGraph.L1_Abstractions.Bosonic does not exist"
   },
   "LeeYangCounter": {
+    "ts": 1797124053,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.counter_factor_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.one_lt_counter_s_re": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.counterWeight_nonneg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ArithGraph.counterWeight_mul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "green",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/LeeYangCounterTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L3_Instances/LeeYangCounter.olean' of module ArithGraph.L3_Instances.LeeYangCounter does not exist"
   },
   "Hierarchy": {
+    "ts": 1797124063,
+    "c1": "green",
+    "axioms": {
+      "ArithGraph.hierarchy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "c2": "green",
+    "c3": "green",
     "red": true,
     "red_reason": "Tests/HierarchyTest.lean:1:0: error: object file '/home/user/formal-math/arith-graph/.lake/build/lib/lean/ArithGraph/L6_Top/Hierarchy.olean' of module ArithGraph.L6_Top.Hierarchy does not exist"
   }

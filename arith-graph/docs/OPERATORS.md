@@ -66,4 +66,32 @@ Before the tests, a prediction was written to the session scratchpad with SHA-25
 | Additive operations break locality and conservation | Confirmed (shift, sum, Collatz) |
 | Prime-by-prime with positive weights keeps everything | **Partly wrong.** It keeps P, X and E, but the radical and the pointwise product break K. |
 | Covers keep everything | **Partly wrong.** They keep P, X, K and E, but R only 18/30. |
-| Hecke operators | Not tested |
+| Hecke operators | Tested afterwards (below): they keep P and X (up to normalisation); cusp eigenforms break P and K yet satisfy R. Inside the class only for the cheap attributes. |
+
+## Hecke operators (tested after the prediction)
+
+| Object | Test | Calculation | Range | Result |
+|---|---|---|---|---|
+| τ(n), weight 12 | P | exact integer | n ≤ 1000 | fails: 496 of 1000 values negative |
+| τ(n) | X on coprime pairs | exact integer | nm ≤ 1000 | 1494/1494 |
+| τ(n) | Hecke recursion | exact integer | p^(r+1) ≤ 1000 | 25/25 |
+| τ(p) | R: \|τ(p)\| ≤ 2p^(11/2) | exact ratio, float64 square root | p < 1000 | holds; max ratio 0.9594 at p = 103 |
+| Euler factors of τ | K | exact integer power sums | first 10 primes, k ≤ 6 | fails: 29 of 60 negative |
+| T₂, T₃ on 1 and σ₃ (weight 4) | P kept | exact integer | n ≤ 200 | yes |
+| T₂ σ₃ | X kept | exact integer | 201 coprime pairs | after normalising by the value at 1, 201/201 |
+| σ₃ | eigenvector, T₂σ₃ = 9σ₃ | exact integer | n ≤ 200 | yes |
+| LPS graph X^(5,13), 2184 vertices | R | float64 eigenvalues | full spectrum | Ramanujan: 4.250 < 2√5 |
+
+**Reading:** the RH-type attribute R is independent of the local attributes in both directions. On graphs, P, X and K hold for every graph, yet R fails. For τ, P and K fail, yet R holds (Deligne).
+
+## Lean status (waves 6–7, gate GREEN)
+
+| Node | Proves |
+|---|---|
+| Energy | Multiplication, gcd + lcm, and rad + excess conserve walk length; 1 + 1 does not. |
+| Positivity | P ⇒ \|Z(σ+it)\| ≤ Z(σ); log-positive ⇒ 3·F(0) + 4·F(t) + F(2t) ≥ 0; the trigonometric inequality is sharp at θ = π. |
+| Bosonic | Geometric local factors are bosonic; the fermionic factor 1 + cx is not; gcd of two geometric factors is geometric with ratio q². |
+| LeeYangCounter | A positive multiplicative weight whose Euler factor at 2 vanishes at s = log₂3 + iπ/log 2, with Re s > 1. The link "Dirichlet series = this factor × the odd part" is not formalised. |
+| Hierarchy | All of the above as one theorem, `ArithGraph.hierarchy`. |
+
+The graph-side results (Cartesian, tensor and line graph break R) and the Hecke results are numerical only.
