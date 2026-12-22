@@ -1,0 +1,86 @@
+EXPLORATORY PROBE — proves nothing
+
+Per-R values:
+   R rq   L2_Hann     L2_sharp    R3*L2      A(R)    A_pred   A/Apred M4(R)     M4_lo     max_S      t_max    mx/logR2 mx/sqrtR
+   10  Y    0.000440    0.001507    0.440450    1.821272    2.017213    0.902866    6.505614    2.727853    5.478179    17.88258    1.033249    1.732352
+   20  .    0.000226    0.000327    1.808679    2.870311    2.710360    1.059015    16.65386    6.772801    8.657685    35.39273    0.964708    1.935917
+   50  Y 3.268572e-05 6.605659e-05    4.085715    3.646224    3.626651    1.005397    36.70820    17.56713    20.04479    90.72386    1.309781    2.834761
+  100  . 6.863524e-06 1.695250e-05    6.863524    4.318059    4.319798    0.999597    62.95151    31.85842    36.75511   199.65179    1.733111    3.675511
+  200  Y 1.406179e-06 3.117583e-06    11.24944    5.013930    5.012945    1.000197   101.37876    53.48895    57.30839   371.54547    2.041466    4.052315
+  500  . 1.557518e-07 3.645308e-07    19.46897    5.929593    5.929236    1.000060   174.79692    97.06619    88.48215   897.83639    2.291016    3.957042
+ 1000  Y 2.802262e-08 6.943265e-08    28.02262    6.622294    6.622383    0.999987   251.39437   144.56909   127.03491 1.967268e+03    2.662252    4.017197
+
+Per-R quadrature errors (abs/rel):
+   R rq   L2_Hann     L2_sharp    R3*L2      A(R)    A_pred   A/Apred M4(R)     M4_lo     max_S      t_max    mx/logR2 mx/sqrtR  (abs/rel quad err)
+   10  Y 1.7e-12/3.8e-09 3.5e-08/2.3e-05 1.7e-09/3.8e-09 5.8e-09/3.2e-09 1.2e-10/5.8e-11 2.8e-09/3.1e-09 1.6e-08/2.4e-09 5.9e-11/2.2e-11 5.5e-15/1.0e-15 1.0e-09/5.6e-11 1.0e-15/1.0e-15 1.7e-15/1.0e-15
+   20  . 1.1e-13/4.8e-10 9.1e-09/2.8e-05 8.8e-10/4.8e-10 1.8e-10/6.3e-11 7.4e-12/2.7e-12 6.4e-11/6.1e-11 1.2e-09/7.1e-11 5.3e-12/7.9e-13 2.0e-13/2.3e-14 1.0e-09/2.8e-11 2.3e-14/2.3e-14 4.5e-14/2.3e-14
+   50  Y 5.4e-17/1.7e-12 2.8e-11/4.2e-07 6.8e-12/1.7e-12 2.4e-12/6.5e-13 1.9e-13/5.3e-14 7.1e-13/7.1e-13 3.2e-10/8.8e-12 8.6e-13/4.9e-14 3.3e-12/1.6e-13 1.0e-09/1.1e-11 2.1e-13/1.6e-13 4.6e-13/1.6e-13
+  100  . 1.6e-16/2.3e-11 3.2e-10/1.9e-05 1.6e-10/2.3e-11 7.3e-11/1.7e-11 1.6e-14/3.7e-15 1.7e-11/1.7e-11 4.4e-09/7.0e-11 1.4e-13/4.5e-15 4.5e-11/1.2e-12 1.0e-09/5.0e-12 2.1e-12/1.2e-12 4.5e-12/1.2e-12
+  200  Y 3.5e-17/2.5e-11 2.9e-10/9.2e-05 2.8e-10/2.5e-11 9.1e-12/1.8e-12 5.9e-15/1.2e-15 1.8e-12/1.8e-12 5.5e-10/5.4e-12 5.3e-14/1.0e-15 5.9e-10/1.0e-11 1.0e-09/2.7e-12 2.1e-11/1.0e-11 4.2e-11/1.0e-11
+  500  . 4.9e-21/3.1e-14 2.5e-13/6.9e-07 6.1e-13/3.1e-14 4.6e-13/7.8e-14 5.9e-15/1.0e-15 7.8e-14/7.8e-14 1.7e-12/9.6e-15 9.7e-14/1.0e-15 9.8e-10/1.1e-11 1.0e-09/1.1e-12 2.5e-11/1.1e-11 4.4e-11/1.1e-11
+ 1000  Y 4.1e-23/1.5e-15 4.6e-15/6.6e-08 4.2e-14/1.5e-15 3.1e-14/4.6e-15 6.6e-15/1.0e-15 4.7e-15/4.7e-15 3.4e-13/1.3e-15 1.4e-13/1.0e-15 1.0e-08/7.9e-11 1.0e-09/5.1e-13 2.1e-10/7.9e-11 3.2e-10/7.9e-11
+
+Fit tables (log-space OLS; 95% CI = Student t on n-2 dof):
+
+=== A(R) — n=4 required R ===
+  Power law log y = c + beta log R:  beta=0.276117 ± 0.0444, 95% CI [0.0852776, 0.466956], RMS resid (log)=0.150834, n=4
+  Log-power log y = c + kappa log(log R): kappa=1.17682 ± 0.051, 95% CI [0.957592, 1.39605], RMS resid (log)=0.0416123, n=4
+  Smaller RMS: log-power (ratio 3.625); 95% CI for beta contains 0: False
+  RMS(A - A_pred) over this R set (no free params): 0.0984591
+
+=== A(R) — n=7 extended R ===
+  Power law log y = c + beta log R:  beta=0.260426 ± 0.0285, 95% CI [0.187157, 0.333696], RMS resid (log)=0.116638, n=7
+  Log-power log y = c + kappa log(log R): kappa=1.12627 ± 0.0542, 95% CI [0.986985, 1.26556], RMS resid (log)=0.0524807, n=7
+  Smaller RMS: log-power (ratio 2.222); 95% CI for beta contains 0: False
+  RMS(A - A_pred) over this R set (no free params): 0.09589
+
+=== M4(R) — n=4 required R ===
+  Power law log y = c + beta log R:  beta=0.788487 ± 0.0863, 95% CI [0.417185, 1.15979], RMS resid (log)=0.293466, n=4
+  Log-power log y = c + kappa log(log R): kappa=3.32209 ± 0.0255, 95% CI [3.21234, 3.43184], RMS resid (log)=0.0208323, n=4
+  Smaller RMS: log-power (ratio 14.09); 95% CI for beta contains 0: False
+
+=== M4(R) — n=7 extended R ===
+  Power law log y = c + beta log R:  beta=0.770508 ± 0.0525, 95% CI [0.635474, 0.905542], RMS resid (log)=0.21496, n=7
+  Log-power log y = c + kappa log(log R): kappa=3.29203 ± 0.0357, 95% CI [3.20016, 3.3839], RMS resid (log)=0.0346144, n=7
+  Smaller RMS: log-power (ratio 6.21); 95% CI for beta contains 0: False
+
+=== max S — n=4 required R ===
+  Power law log y = c + beta log R:  beta=0.688885 ± 0.0541, 95% CI [0.455988, 0.921782], RMS resid (log)=0.184075, n=4
+  Log-power log y = c + kappa log(log R): kappa=2.87755 ± 0.157, 95% CI [2.20165, 3.55346], RMS resid (log)=0.128297, n=4
+  Smaller RMS: log-power (ratio 1.435); 95% CI for beta contains 0: False
+
+=== max S — n=7 extended R ===
+  Power law log y = c + beta log R:  beta=0.699161 ± 0.0388, 95% CI [0.599494, 0.798828], RMS resid (log)=0.15866, n=7
+  Log-power log y = c + kappa log(log R): kappa=2.96427 ± 0.121, 95% CI [2.65347, 3.27506], RMS resid (log)=0.117102, n=7
+  Smaller RMS: log-power (ratio 1.355); 95% CI for beta contains 0: False
+
+=== R^3*L2(Hann) — n=4 required R ===
+  Power law log y = c + beta log R:  beta=0.88758 ± 0.141, 95% CI [0.282134, 1.49303], RMS resid (log)=0.478527, n=4
+  Log-power log y = c + kappa log(log R): kappa=3.78091 ± 0.159, 95% CI [3.09818, 4.46365], RMS resid (log)=0.129593, n=4
+  Smaller RMS: log-power (ratio 3.693); 95% CI for beta contains 0: False
+
+=== R^3*L2(Hann) — n=7 extended R ===
+  Power law log y = c + beta log R:  beta=0.841371 ± 0.0884, 95% CI [0.614186, 1.06856], RMS resid (log)=0.361655, n=7
+  Log-power log y = c + kappa log(log R): kappa=3.63455 ± 0.157, 95% CI [3.23025, 4.03884], RMS resid (log)=0.152329, n=7
+  Smaller RMS: log-power (ratio 2.374); 95% CI for beta contains 0: False
+
+VERDICT
+EXPLORATORY PROBE — proves nothing.
+Fitted beta for windowed average A(R) (n=4 power law): beta = 0.276117, 95% CI [0.0852776, 0.466956].
+Fitted beta for max S on [R,2R] (n=4 power law): beta = 0.688885, 95% CI [0.455988, 0.921782].
+A(R): among R^beta vs (log R)^kappa models, n=4 better=log-power (RMS ratio 3.625); n=7 better=log-power (RMS ratio 2.222).
+M4(R): among R^beta vs (log R)^kappa models, n=4 better=log-power (RMS ratio 14.09); n=7 better=log-power (RMS ratio 6.21).
+max S: among R^beta vs (log R)^kappa models, n=4 better=log-power (RMS ratio 1.435); n=7 better=log-power (RMS ratio 1.355).
+R^3*L2(Hann): among R^beta vs (log R)^kappa models, n=4 better=log-power (RMS ratio 3.693); n=7 better=log-power (RMS ratio 2.374).
+Over R <= 1000, a (log R)^kappa-type growth and a small power R^beta cannot be separated when beta*log(R) is comparable to c*log(log R) variation; at 95% the smallest beta the data could exclude is not below the upper CI endpoint 0.466956 (for A(R), n=4 power-law beta).
+Windowed L2 (mean-square) integrals are averages over bands and do not constrain pointwise suprema beyond the sampled range [10,2000] and bracket [R,2R].
+Each fit uses only 4 or 7 data points; confidence intervals are correspondingly wide.
+Mean-value check A/A_pred: max |A/A_pred - 1| over R>=50 is 0.00539704 at R=50; |A/A_pred - 1| at R=1000 is 1.34013e-05.
+A 95% CI for beta that excludes 0 is expected for any quantity growing like a power of log R over a finite range; it is not evidence of power-law growth.
+The fitted beta for max S (0.688885) exceeds 1/2, the exponent of the proven convexity bound for |zeta|^2; a finite-range fit is therefore not an asymptotic exponent.
+A(R): largest power-law exponent not excluded by this fit (upper 95% CI beta), n=4: 0.466956; n=7: 0.333696.
+M4(R): largest power-law exponent not excluded by this fit (upper 95% CI beta), n=4: 1.15979; n=7: 0.905542.
+max S: largest power-law exponent not excluded by this fit (upper 95% CI beta), n=4: 0.921782; n=7: 0.798828.
+R^3*L2(Hann): largest power-law exponent not excluded by this fit (upper 95% CI beta), n=4: 1.49303; n=7: 1.06856.
+
+Wall-clock time: 143.61 s (4 worker processes)
